@@ -1,0 +1,213 @@
+{
+  "data": {
+    "raw_interactions": 100000,
+    "raw_users": 943,
+    "raw_items": 1682,
+    "missing_values_ratings": 0,
+    "duplicate_pairs_removed": 0,
+    "invalid_rows_removed": 0,
+    "noisy_items": 1,
+    "noisy_item_interactions_removed": 9,
+    "items_missing_video_release_date": 1682,
+    "k_core": 5,
+    "k_core_rounds": 1,
+    "k_core_interactions_removed": 713,
+    "interactions": 99278,
+    "users": 943,
+    "items": 1348,
+    "density": 0.07810007205993877,
+    "first_timestamp": 874724710,
+    "last_timestamp": 893286638,
+    "rating_counts": {
+      "1": 5899,
+      "2": 11259,
+      "3": 26960,
+      "4": 34031,
+      "5": 21129
+    }
+  },
+  "graph": {
+    "nodes": 2291,
+    "edges": 99278,
+    "is_bipartite": true,
+    "connected_components": 1,
+    "positive_edges": 55160
+  },
+  "split": {
+    "train": {
+      "interactions": 79422,
+      "users": 750,
+      "items": 1339,
+      "start": "1997-09-20",
+      "end": "1998-03-06"
+    },
+    "val": {
+      "interactions": 9928,
+      "users": 198,
+      "items": 1143,
+      "start": "1998-03-06",
+      "end": "1998-03-31",
+      "new_users": 116,
+      "new_items": 2,
+      "interactions_of_new_users": 8400
+    },
+    "test": {
+      "interactions": 9928,
+      "users": 166,
+      "items": 1229,
+      "start": "1998-03-31",
+      "end": "1998-04-22",
+      "new_users": 97,
+      "new_items": 9,
+      "interactions_of_new_users": 8540
+    }
+  },
+  "degree": {
+    "users": {
+      "min": 19,
+      "max": 648,
+      "mean": 105.27889713679745,
+      "median": 64.0
+    },
+    "items": {
+      "min": 5,
+      "max": 583,
+      "mean": 73.64836795252225,
+      "median": 43.0
+    },
+    "power_law": {
+      "users": {
+        "xmin": 258,
+        "alpha": 4.885776892268826,
+        "ks": 0.07264263666502357,
+        "tail_size": 88,
+        "loglog_r2": 0.9820591708057339,
+        "tail_fraction": 0.09331919406150584
+      },
+      "items": {
+        "xmin": 275,
+        "alpha": 5.302450071576814,
+        "ks": 0.07248778869775124,
+        "tail_size": 52,
+        "loglog_r2": 0.9511887616373035,
+        "tail_fraction": 0.03857566765578635
+      }
+    }
+  },
+  "clustering": {
+    "standard_average": 0.0,
+    "bipartite_users": 0.08922466941163247,
+    "bipartite_items": 0.06683512682489647
+  },
+  "centrality": {
+    "low_degree_items_mean_closeness": 0.3557809534001056,
+    "betweenness_k": 300,
+    "items_zero_betweenness": 0,
+    "betweenness_mean_users": 0.0008851064216327222,
+    "betweenness_mean_items": 0.0005114545950793621,
+    "betweenness_share_top_1pct": 0.21849031561233828,
+    "spearman_item_degree_betweenness": 0.9774695126554183
+  },
+  "top_items": [
+    {
+      "item_id": 50,
+      "title": "Star Wars (1977)",
+      "degree": 583,
+      "mean_rating": 4.36,
+      "degree_centrality": 0.6182,
+      "betweenness": 0.01361,
+      "closeness": 0.5256
+    },
+    {
+      "item_id": 258,
+      "title": "Contact (1997)",
+      "degree": 509,
+      "mean_rating": 3.8,
+      "degree_centrality": 0.5398,
+      "betweenness": 0.01589,
+      "closeness": 0.5081
+    },
+    {
+      "item_id": 100,
+      "title": "Fargo (1996)",
+      "degree": 508,
+      "mean_rating": 4.16,
+      "degree_centrality": 0.5387,
+      "betweenness": 0.01138,
+      "closeness": 0.507
+    },
+    {
+      "item_id": 181,
+      "title": "Return of the Jedi (1983)",
+      "degree": 507,
+      "mean_rating": 4.01,
+      "degree_centrality": 0.5376,
+      "betweenness": 0.00892,
+      "closeness": 0.5079
+    },
+    {
+      "item_id": 294,
+      "title": "Liar Liar (1997)",
+      "degree": 485,
+      "mean_rating": 3.16,
+      "degree_centrality": 0.5143,
+      "betweenness": 0.01556,
+      "closeness": 0.5019
+    },
+    {
+      "item_id": 286,
+      "title": "English Patient, The (1996)",
+      "degree": 481,
+      "mean_rating": 3.66,
+      "degree_centrality": 0.5101,
+      "betweenness": 0.01883,
+      "closeness": 0.5012
+    },
+    {
+      "item_id": 288,
+      "title": "Scream (1996)",
+      "degree": 478,
+      "mean_rating": 3.44,
+      "degree_centrality": 0.5069,
+      "betweenness": 0.01712,
+      "closeness": 0.5012
+    },
+    {
+      "item_id": 1,
+      "title": "Toy Story (1995)",
+      "degree": 452,
+      "mean_rating": 3.88,
+      "degree_centrality": 0.4793,
+      "betweenness": 0.00737,
+      "closeness": 0.4947
+    },
+    {
+      "item_id": 300,
+      "title": "Air Force One (1997)",
+      "degree": 431,
+      "mean_rating": 3.63,
+      "degree_centrality": 0.4571,
+      "betweenness": 0.01321,
+      "closeness": 0.4905
+    },
+    {
+      "item_id": 121,
+      "title": "Independence Day (ID4) (1996)",
+      "degree": 429,
+      "mean_rating": 3.44,
+      "degree_centrality": 0.4549,
+      "betweenness": 0.00645,
+      "closeness": 0.4898
+    }
+  ],
+  "temporal": {
+    "weeks": 32,
+    "peak_week": "1997-11-10",
+    "peak_week_interactions": 9033,
+    "median_weekly_interactions": 2515.0,
+    "users_span_under_1_hour_pct": 52.8101802757158,
+    "users_span_under_1_day_pct": 67.76246023329799,
+    "users_span_over_30_days_pct": 19.088016967126194,
+    "median_user_span_hours": 0.8225
+  }
+}
