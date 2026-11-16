@@ -1,0 +1,25 @@
+# Dữ liệu tải về và dữ liệu đã xử lý (sinh lại bằng python -m src.pipeline)
+data/
+
+# Môi trường Python
+.venv/
+venv/
+env/
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+
+# Mô hình và log huấn luyện
+checkpoints/
+runs/
+*.pt
+*.pth
+
+# Bí mật và cấu hình máy
+.env
+.env.*
+
+# Hệ điều hành, IDE
+.DS_Store
+.idea/
+.vscode/
