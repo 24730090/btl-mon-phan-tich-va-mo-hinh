@@ -15,7 +15,7 @@
     "interactions": 99278,
     "users": 943,
     "items": 1348,
-    "density": 0.07810007205993877,
+    "density": 0.0781001,
     "first_timestamp": 874724710,
     "last_timestamp": 893286638,
     "rating_counts": {
@@ -66,47 +66,47 @@
     "users": {
       "min": 19,
       "max": 648,
-      "mean": 105.27889713679745,
+      "mean": 105.279,
       "median": 64.0
     },
     "items": {
       "min": 5,
       "max": 583,
-      "mean": 73.64836795252225,
+      "mean": 73.6484,
       "median": 43.0
     },
     "power_law": {
       "users": {
         "xmin": 258,
-        "alpha": 4.885776892268826,
-        "ks": 0.07264263666502357,
+        "alpha": 4.88578,
+        "ks": 0.0726426,
         "tail_size": 88,
-        "loglog_r2": 0.9820591708057339,
-        "tail_fraction": 0.09331919406150584
+        "loglog_r2": 0.982059,
+        "tail_fraction": 0.0933192
       },
       "items": {
         "xmin": 275,
-        "alpha": 5.302450071576814,
-        "ks": 0.07248778869775124,
+        "alpha": 5.30245,
+        "ks": 0.0724878,
         "tail_size": 52,
-        "loglog_r2": 0.9511887616373035,
-        "tail_fraction": 0.03857566765578635
+        "loglog_r2": 0.951189,
+        "tail_fraction": 0.0385757
       }
     }
   },
   "clustering": {
     "standard_average": 0.0,
-    "bipartite_users": 0.08922466941163247,
-    "bipartite_items": 0.06683512682489647
+    "bipartite_users": 0.0892247,
+    "bipartite_items": 0.0668351
   },
   "centrality": {
-    "low_degree_items_mean_closeness": 0.3557809534001056,
+    "low_degree_items_mean_closeness": 0.355781,
     "betweenness_k": 300,
     "items_zero_betweenness": 0,
-    "betweenness_mean_users": 0.0008851064216327222,
-    "betweenness_mean_items": 0.0005114545950793621,
-    "betweenness_share_top_1pct": 0.21849031561233828,
-    "spearman_item_degree_betweenness": 0.9774695126554183
+    "betweenness_mean_users": 0.000885106,
+    "betweenness_mean_items": 0.000511455,
+    "betweenness_share_top_1pct": 0.21849,
+    "spearman_item_degree_betweenness": 0.97747
   },
   "top_items": [
     {
@@ -205,9 +205,9 @@
     "peak_week": "1997-11-10",
     "peak_week_interactions": 9033,
     "median_weekly_interactions": 2515.0,
-    "users_span_under_1_hour_pct": 52.8101802757158,
-    "users_span_under_1_day_pct": 67.76246023329799,
-    "users_span_over_30_days_pct": 19.088016967126194,
+    "users_span_under_1_hour_pct": 52.8102,
+    "users_span_under_1_day_pct": 67.7625,
+    "users_span_over_30_days_pct": 19.088,
     "median_user_span_hours": 0.8225
   }
 }

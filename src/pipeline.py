@@ -79,10 +79,22 @@ def main():
     }
     REPORTS_DIR.mkdir(parents=True, exist_ok=True)
     (REPORTS_DIR / "summary.json").write_text(
-        json.dumps(summary, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+        json.dumps(round_floats(summary), ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
     )
     (REPORTS_DIR / "summary.md").write_text(render_markdown(summary, top_items), encoding="utf-8")
     print(f"\nXong sau {time.perf_counter() - started:.0f}s. Kết quả ở {REPORTS_DIR}")
+
+
+def round_floats(value, digits=6):
+    """Làm tròn số thực (6 chữ số có nghĩa) để sai khác ở chữ số cuối do thứ tự cộng
+    không làm file kết quả đổi giữa các lần chạy."""
+    if isinstance(value, float):
+        return float(f"{value:.{digits}g}")
+    if isinstance(value, dict):
+        return {k: round_floats(v, digits) for k, v in value.items()}
+    if isinstance(value, list):
+        return [round_floats(v, digits) for v in value]
+    return value
 
 
 def render_markdown(s, top_items):

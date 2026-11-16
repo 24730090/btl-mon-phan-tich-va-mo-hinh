@@ -256,7 +256,10 @@ def draw_sample_subgraph(graph, ratings, n_users=6, n_items=8):
     users = sorted(rng.choice(candidates, size=n_users, replace=False))
     user_nodes = [user_node(u) for u in users]
     item_nodes = [item_node(i) for i in top_items]
-    sub = graph.subgraph(user_nodes + item_nodes)
+    # Dựng đồ thị con theo thứ tự cố định để hình giống nhau giữa các lần chạy.
+    sub = nx.Graph()
+    sub.add_nodes_from(user_nodes + item_nodes)
+    sub.add_edges_from((u, i, graph.edges[u, i]) for u in user_nodes for i in item_nodes if graph.has_edge(u, i))
 
     pos = {n: (0, -i) for i, n in enumerate(user_nodes)}
     pos.update({n: (1, -i * (n_users - 1) / (n_items - 1)) for i, n in enumerate(item_nodes)})
