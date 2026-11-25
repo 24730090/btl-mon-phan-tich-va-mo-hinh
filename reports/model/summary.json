@@ -1,0 +1,375 @@
+{
+  "config": {
+    "top_side_effects": 50,
+    "relations": 52,
+    "epochs": 100,
+    "kl_weight": 0.001,
+    "seed": 42,
+    "device": "cpu",
+    "drugs": 645,
+    "proteins": 19089,
+    "train_edges": 1367895,
+    "val_edges": 170962,
+    "test_edges": 170962,
+    "torch": "2.15.0"
+  },
+  "models": {
+    "distmult": {
+      "overall": {
+        "auroc": 0.8417,
+        "auprc": 0.8435,
+        "ap50": 0.8677
+      },
+      "seconds": 38.6237,
+      "seconds_per_epoch": 0.3862,
+      "ppi": {
+        "auroc": 0.8843,
+        "auprc": 0.9045,
+        "ap50": 1.0
+      },
+      "drug_target": {
+        "auroc": 0.8942,
+        "auprc": 0.9211,
+        "ap50": 0.9419
+      },
+      "side_effects": {
+        "auroc": 0.7994,
+        "auprc": 0.7526,
+        "ap50": 0.5844
+      },
+      "best_val_auroc": 0.8023
+    },
+    "gcn": {
+      "overall": {
+        "auroc": 0.8377,
+        "auprc": 0.8328,
+        "ap50": 0.7229
+      },
+      "seconds": 96.9087,
+      "seconds_per_epoch": 0.9691,
+      "ppi": {
+        "auroc": 0.888,
+        "auprc": 0.8975,
+        "ap50": 1.0
+      },
+      "drug_target": {
+        "auroc": 0.8949,
+        "auprc": 0.9054,
+        "ap50": 0.8923
+      },
+      "side_effects": {
+        "auroc": 0.7954,
+        "auprc": 0.7498,
+        "ap50": 0.5912
+      },
+      "best_val_auroc": 0.7996
+    },
+    "gae": {
+      "overall": {
+        "auroc": 0.819,
+        "auprc": 0.8148,
+        "ap50": 0.6545
+      },
+      "seconds": 151.0662,
+      "seconds_per_epoch": 1.5107,
+      "ppi": {
+        "auroc": 0.8775,
+        "auprc": 0.889,
+        "ap50": 1.0
+      },
+      "drug_target": {
+        "auroc": 0.8802,
+        "auprc": 0.8851,
+        "ap50": 0.9434
+      },
+      "side_effects": {
+        "auroc": 0.772,
+        "auprc": 0.7253,
+        "ap50": 0.4508
+      },
+      "best_val_auroc": 0.7757
+    },
+    "vgae": {
+      "overall": {
+        "auroc": 0.8123,
+        "auprc": 0.8021,
+        "ap50": 0.2181
+      },
+      "seconds": 210.6496,
+      "seconds_per_epoch": 2.1065,
+      "ppi": {
+        "auroc": 0.8629,
+        "auprc": 0.8683,
+        "ap50": 0.98
+      },
+      "drug_target": {
+        "auroc": 0.9061,
+        "auprc": 0.909,
+        "ap50": 0.9544
+      },
+      "side_effects": {
+        "auroc": 0.7714,
+        "auprc": 0.7248,
+        "ap50": 0.4497
+      },
+      "best_val_auroc": 0.7754
+    }
+  },
+  "tsne": {
+    "gae": {
+      "knn10_same_community": 0.5146,
+      "chance": 0.1165,
+      "communities": 25
+    },
+    "vgae": {
+      "knn10_same_community": 0.4905,
+      "chance": 0.1165,
+      "communities": 25
+    }
+  },
+  "explain": {
+    "model": "gae",
+    "drug": "drug:CID000004140",
+    "protein": "protein:221391",
+    "logit": 1.3775,
+    "probability": 0.7986,
+    "train_targets_of_drug": 123,
+    "ppi_neighbors_of_protein": 23,
+    "drug_targets_that_are_ppi_neighbors": 7,
+    "candidate_edges": 237
+  },
+  "noise": [
+    {
+      "noise": "add",
+      "level": 0.2,
+      "model": "gae",
+      "mean": 0.7606,
+      "std": 0.0032
+    },
+    {
+      "noise": "add",
+      "level": 0.2,
+      "model": "vgae",
+      "mean": 0.7611,
+      "std": 0.0044
+    },
+    {
+      "noise": "add",
+      "level": 0.5,
+      "model": "gae",
+      "mean": 0.7465,
+      "std": 0.0156
+    },
+    {
+      "noise": "add",
+      "level": 0.5,
+      "model": "vgae",
+      "mean": 0.7438,
+      "std": 0.0221
+    },
+    {
+      "noise": "clean",
+      "level": 0.0,
+      "model": "gae",
+      "mean": 0.7628,
+      "std": 0.0004
+    },
+    {
+      "noise": "clean",
+      "level": 0.0,
+      "model": "vgae",
+      "mean": 0.7636,
+      "std": 0.0013
+    },
+    {
+      "noise": "drop",
+      "level": 0.3,
+      "model": "gae",
+      "mean": 0.7601,
+      "std": 0.0009
+    },
+    {
+      "noise": "drop",
+      "level": 0.3,
+      "model": "vgae",
+      "mean": 0.7611,
+      "std": 0.0015
+    },
+    {
+      "noise": "drop",
+      "level": 0.6,
+      "model": "gae",
+      "mean": 0.7575,
+      "std": 0.0009
+    },
+    {
+      "noise": "drop",
+      "level": 0.6,
+      "model": "vgae",
+      "mean": 0.7587,
+      "std": 0.0017
+    }
+  ],
+  "top5_side_effects": [
+    {
+      "relation": "se:C0020649",
+      "name": "arterial pressure NOS decreased",
+      "model": "distmult",
+      "auroc": 0.7948,
+      "auprc": 0.7466,
+      "ap50": 0.4929
+    },
+    {
+      "relation": "se:C0002871",
+      "name": "anaemia",
+      "model": "distmult",
+      "auroc": 0.7938,
+      "auprc": 0.7348,
+      "ap50": 0.2695
+    },
+    {
+      "relation": "se:C0013404",
+      "name": "Difficulty breathing",
+      "model": "distmult",
+      "auroc": 0.8001,
+      "auprc": 0.7582,
+      "ap50": 0.5991
+    },
+    {
+      "relation": "se:C0027497",
+      "name": "nausea",
+      "model": "distmult",
+      "auroc": 0.8031,
+      "auprc": 0.7645,
+      "ap50": 0.6009
+    },
+    {
+      "relation": "se:C0032285",
+      "name": "neumonia",
+      "model": "distmult",
+      "auroc": 0.8071,
+      "auprc": 0.7518,
+      "ap50": 0.4047
+    },
+    {
+      "relation": "se:C0020649",
+      "name": "arterial pressure NOS decreased",
+      "model": "gcn",
+      "auroc": 0.7842,
+      "auprc": 0.735,
+      "ap50": 0.4697
+    },
+    {
+      "relation": "se:C0002871",
+      "name": "anaemia",
+      "model": "gcn",
+      "auroc": 0.7884,
+      "auprc": 0.7252,
+      "ap50": 0.2661
+    },
+    {
+      "relation": "se:C0013404",
+      "name": "Difficulty breathing",
+      "model": "gcn",
+      "auroc": 0.7937,
+      "auprc": 0.7495,
+      "ap50": 0.4782
+    },
+    {
+      "relation": "se:C0027497",
+      "name": "nausea",
+      "model": "gcn",
+      "auroc": 0.7946,
+      "auprc": 0.7572,
+      "ap50": 0.6012
+    },
+    {
+      "relation": "se:C0032285",
+      "name": "neumonia",
+      "model": "gcn",
+      "auroc": 0.8051,
+      "auprc": 0.7519,
+      "ap50": 0.4409
+    },
+    {
+      "relation": "se:C0020649",
+      "name": "arterial pressure NOS decreased",
+      "model": "gae",
+      "auroc": 0.7668,
+      "auprc": 0.7271,
+      "ap50": 0.4358
+    },
+    {
+      "relation": "se:C0002871",
+      "name": "anaemia",
+      "model": "gae",
+      "auroc": 0.7633,
+      "auprc": 0.7082,
+      "ap50": 0.2587
+    },
+    {
+      "relation": "se:C0013404",
+      "name": "Difficulty breathing",
+      "model": "gae",
+      "auroc": 0.769,
+      "auprc": 0.724,
+      "ap50": 0.3804
+    },
+    {
+      "relation": "se:C0027497",
+      "name": "nausea",
+      "model": "gae",
+      "auroc": 0.774,
+      "auprc": 0.7324,
+      "ap50": 0.5042
+    },
+    {
+      "relation": "se:C0032285",
+      "name": "neumonia",
+      "model": "gae",
+      "auroc": 0.7822,
+      "auprc": 0.7346,
+      "ap50": 0.3681
+    },
+    {
+      "relation": "se:C0020649",
+      "name": "arterial pressure NOS decreased",
+      "model": "vgae",
+      "auroc": 0.7653,
+      "auprc": 0.7244,
+      "ap50": 0.4208
+    },
+    {
+      "relation": "se:C0002871",
+      "name": "anaemia",
+      "model": "vgae",
+      "auroc": 0.7653,
+      "auprc": 0.7098,
+      "ap50": 0.2596
+    },
+    {
+      "relation": "se:C0013404",
+      "name": "Difficulty breathing",
+      "model": "vgae",
+      "auroc": 0.7675,
+      "auprc": 0.7221,
+      "ap50": 0.3454
+    },
+    {
+      "relation": "se:C0027497",
+      "name": "nausea",
+      "model": "vgae",
+      "auroc": 0.7726,
+      "auprc": 0.7314,
+      "ap50": 0.4656
+    },
+    {
+      "relation": "se:C0032285",
+      "name": "neumonia",
+      "model": "vgae",
+      "auroc": 0.7824,
+      "auprc": 0.7359,
+      "ap50": 0.3949
+    }
+  ]
+}
