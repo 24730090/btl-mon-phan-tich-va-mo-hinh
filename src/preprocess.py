@@ -1,102 +1,124 @@
-"""Đọc và tiền xử lý MovieLens 100K: kiểm tra trùng, thiếu, giá trị lạ, lọc k-core."""
+"""Đọc và tiền xử lý Decagon: kiểm tra thiếu, trùng, vòng lặp, cạnh hai chiều; lọc loại tác dụng phụ hiếm;
+chuyển thành bảng bộ ba (chủ thể, quan hệ, đối tượng) cho bài toán dự đoán liên kết đa quan hệ.
+"""
 
 import pandas as pd
 
-from .config import K_CORE, PROCESSED_DIR
-
-GENRES = [
-    "unknown", "Action", "Adventure", "Animation", "Children's", "Comedy", "Crime",
-    "Documentary", "Drama", "Fantasy", "Film-Noir", "Horror", "Musical", "Mystery",
-    "Romance", "Sci-Fi", "Thriller", "War", "Western",
-]
+from .config import MIN_PAIRS_PER_RELATION, PROCESSED_DIR
 
 
-def load_raw(raw_dir):
-    """Đọc ba bảng gốc: tương tác (u.data), người dùng (u.user), phim (u.item)."""
-    ratings = pd.read_csv(
-        raw_dir / "u.data", sep="\t", names=["user_id", "item_id", "rating", "timestamp"]
+def drug_node(cid):
+    return f"drug:{cid}"
+
+
+def protein_node(gene_id):
+    return f"protein:{gene_id}"
+
+
+def load_raw(paths):
+    ppi = pd.read_csv(paths["ppi"], header=None, names=["gene_1", "gene_2"])
+    targets = pd.read_csv(paths["targets"], header=None, comment="#", names=["drug", "gene"])
+    polypharmacy = pd.read_csv(
+        paths["polypharmacy"], header=0, names=["drug_1", "drug_2", "se_id", "se_name"]
     )
-    users = pd.read_csv(
-        raw_dir / "u.user", sep="|", names=["user_id", "age", "gender", "occupation", "zip_code"]
-    )
-    items = pd.read_csv(
-        raw_dir / "u.item", sep="|", encoding="latin-1",
-        names=["item_id", "title", "release_date", "video_release_date", "imdb_url"] + GENRES,
-    )
-    return ratings, users, items
+    return ppi, targets, polypharmacy
 
 
-def k_core_filter(ratings, k):
-    """Lặp bỏ người dùng và phim có ít hơn k tương tác cho tới khi không còn gì để bỏ."""
-    rounds = 0
-    while True:
-        user_counts = ratings["user_id"].value_counts()
-        item_counts = ratings["item_id"].value_counts()
-        keep = ratings["user_id"].map(user_counts).ge(k) & ratings["item_id"].map(item_counts).ge(k)
-        if keep.all():
-            return ratings, rounds
-        ratings = ratings[keep]
-        rounds += 1
+def canonical_pairs(frame, a, b, extra=()):
+    """Đưa cạnh vô hướng về dạng (nhỏ, lớn) rồi bỏ trùng; trả về (bảng, số vòng lặp, số trùng)."""
+    frame = frame.copy()
+    self_loops = int((frame[a] == frame[b]).sum())
+    frame = frame[frame[a] != frame[b]]
+    low = frame[[a, b]].min(axis=1)
+    high = frame[[a, b]].max(axis=1)
+    frame[a], frame[b] = low, high
+    before = len(frame)
+    frame = frame.drop_duplicates(subset=[a, b, *extra])
+    return frame.reset_index(drop=True), self_loops, before - len(frame)
 
 
-def preprocess(raw_dir):
-    """Làm sạch dữ liệu, trả về (ratings, users, items, stats) và ghi bản đã xử lý ra data/processed."""
-    ratings, users, items = load_raw(raw_dir)
+def preprocess(paths):
+    ppi_raw, targets_raw, poly_raw = load_raw(paths)
     stats = {
-        "raw_interactions": len(ratings),
-        "raw_users": ratings["user_id"].nunique(),
-        "raw_items": ratings["item_id"].nunique(),
-        "missing_values_ratings": int(ratings.isna().sum().sum()),
+        "raw_ppi_edges": len(ppi_raw),
+        "raw_target_edges": len(targets_raw),
+        "raw_polypharmacy_rows": len(poly_raw),
+        "raw_polypharmacy_pairs": int(poly_raw[["drug_1", "drug_2"]].drop_duplicates().shape[0]),
+        "raw_drugs_polypharmacy": int(pd.concat([poly_raw["drug_1"], poly_raw["drug_2"]]).nunique()),
+        "raw_side_effects": int(poly_raw["se_id"].nunique()),
+        "missing_values": int(ppi_raw.isna().sum().sum() + targets_raw.isna().sum().sum()
+                              + poly_raw.isna().sum().sum()),
     }
 
-    # 1. Trùng lặp: cùng một cặp (người dùng, phim) chỉ giữ lần đánh giá mới nhất.
-    ratings = ratings.sort_values("timestamp")
-    duplicated = ratings.duplicated(["user_id", "item_id"], keep="last")
-    stats["duplicate_pairs_removed"] = int(duplicated.sum())
-    ratings = ratings[~duplicated]
+    # --- protein – protein (vô hướng)
+    ppi, loops, dups = canonical_pairs(ppi_raw, "gene_1", "gene_2")
+    stats.update(ppi_self_loops_removed=loops, ppi_duplicates_removed=dups)
 
-    # 2. Giá trị lạ: rating ngoài 1..5, timestamp không dương.
-    invalid = ~ratings["rating"].between(1, 5) | (ratings["timestamp"] <= 0)
-    stats["invalid_rows_removed"] = int(invalid.sum())
-    ratings = ratings[~invalid]
+    # --- thuốc → protein đích (có hướng)
+    targets = targets_raw.drop_duplicates().reset_index(drop=True)
+    stats["target_duplicates_removed"] = len(targets_raw) - len(targets)
 
-    # 3. Phim nhiễu: tiêu đề "unknown" hoặc thiếu ngày phát hành, không có thông tin phụ.
-    noisy_items = items.loc[
-        items["title"].str.strip().str.lower().eq("unknown") | items["release_date"].isna(), "item_id"
-    ]
-    stats["noisy_items"] = len(noisy_items)
-    noisy_rows = ratings["item_id"].isin(noisy_items)
-    stats["noisy_item_interactions_removed"] = int(noisy_rows.sum())
-    ratings = ratings[~noisy_rows]
+    # --- thuốc – thuốc theo loại tác dụng phụ (vô hướng, mỗi loại là một quan hệ)
+    poly, loops, dups = canonical_pairs(poly_raw, "drug_1", "drug_2", extra=("se_id",))
+    stats.update(poly_self_loops_removed=loops, poly_duplicates_removed=dups)
+    names = poly.groupby("se_id")["se_name"].agg(lambda s: s.mode().iloc[0])
+    pairs_per_se = poly.groupby("se_id").size()
+    keep_se = pairs_per_se[pairs_per_se >= MIN_PAIRS_PER_RELATION].index
+    stats["min_pairs_per_relation"] = MIN_PAIRS_PER_RELATION
+    stats["side_effects_removed_rare"] = int(len(pairs_per_se) - len(keep_se))
+    stats["rare_side_effect_rows_removed"] = int((~poly["se_id"].isin(keep_se)).sum())
+    poly = poly[poly["se_id"].isin(keep_se)].reset_index(drop=True)
 
-    # Cột video_release_date trống hoàn toàn trong bản gốc nên bỏ.
-    stats["items_missing_video_release_date"] = int(items["video_release_date"].isna().sum())
-    items = items.drop(columns=["video_release_date"])
+    # --- thống kê nút sau xử lý
+    poly_drugs = set(poly["drug_1"]) | set(poly["drug_2"])
+    target_drugs = set(targets["drug"])
+    ppi_genes = set(ppi["gene_1"]) | set(ppi["gene_2"])
+    target_genes = set(targets["gene"])
+    drugs = sorted(poly_drugs | target_drugs)
+    genes = sorted(ppi_genes | target_genes)
+    stats.update(
+        drugs=len(drugs),
+        proteins=len(genes),
+        drugs_with_targets=len(target_drugs),
+        target_drugs_not_in_polypharmacy=len(target_drugs - poly_drugs),
+        target_genes_not_in_ppi=len(target_genes - ppi_genes),
+        ppi_edges=len(ppi),
+        target_edges=len(targets),
+        polypharmacy_rows=len(poly),
+        polypharmacy_pairs=int(poly[["drug_1", "drug_2"]].drop_duplicates().shape[0]),
+        side_effects=int(poly["se_id"].nunique()),
+    )
 
-    # 4. Lọc k-core để bỏ người dùng và phim quá ít tương tác.
-    before = len(ratings)
-    ratings, rounds = k_core_filter(ratings, K_CORE)
-    stats["k_core"] = K_CORE
-    stats["k_core_rounds"] = rounds
-    stats["k_core_interactions_removed"] = before - len(ratings)
+    # --- bảng bộ ba (subject, relation, object)
+    triples = pd.concat([
+        pd.DataFrame({
+            "subject": ppi["gene_1"].map(protein_node), "relation": "ppi",
+            "object": ppi["gene_2"].map(protein_node)}),
+        pd.DataFrame({
+            "subject": targets["drug"].map(drug_node), "relation": "drug_target",
+            "object": targets["gene"].map(protein_node)}),
+        pd.DataFrame({
+            "subject": poly["drug_1"].map(drug_node), "relation": "se:" + poly["se_id"],
+            "object": poly["drug_2"].map(drug_node)}),
+    ], ignore_index=True)
 
-    ratings = ratings.sort_values(["timestamp", "user_id", "item_id"]).reset_index(drop=True)
-    users = users[users["user_id"].isin(ratings["user_id"])].reset_index(drop=True)
-    items = items[items["item_id"].isin(ratings["item_id"])].reset_index(drop=True)
-    items["genres"] = items[GENRES].apply(lambda row: "|".join(g for g in GENRES if row[g] == 1), axis=1)
-
-    stats.update({
-        "interactions": len(ratings),
-        "users": ratings["user_id"].nunique(),
-        "items": ratings["item_id"].nunique(),
-        "density": len(ratings) / (ratings["user_id"].nunique() * ratings["item_id"].nunique()),
-        "first_timestamp": int(ratings["timestamp"].min()),
-        "last_timestamp": int(ratings["timestamp"].max()),
-        "rating_counts": {int(k): int(v) for k, v in ratings["rating"].value_counts().sort_index().items()},
-    })
+    relations = pd.concat([
+        pd.DataFrame([
+            {"relation": "ppi", "kind": "protein-protein", "name": "protein-protein interaction",
+             "edges": len(ppi)},
+            {"relation": "drug_target", "kind": "drug-protein", "name": "drug target",
+             "edges": len(targets)},
+        ]),
+        pd.DataFrame({
+            "relation": "se:" + pairs_per_se.loc[keep_se].index,
+            "kind": "drug-drug",
+            "name": names.loc[keep_se].values,
+            "edges": pairs_per_se.loc[keep_se].values,
+        }),
+    ], ignore_index=True)
 
     PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-    ratings.to_csv(PROCESSED_DIR / "interactions.csv", index=False)
-    users.to_csv(PROCESSED_DIR / "users.csv", index=False)
-    items.to_csv(PROCESSED_DIR / "items.csv", index=False)
-    return ratings, users, items, stats
+    triples.to_csv(PROCESSED_DIR / "triples.csv.gz", index=False)
+    relations.to_csv(PROCESSED_DIR / "relations.csv", index=False)
+    return {"ppi": ppi, "targets": targets, "poly": poly, "relations": relations,
+            "drugs": drugs, "genes": genes}, stats

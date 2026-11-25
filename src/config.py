@@ -11,22 +11,22 @@ PROCESSED_DIR = DATA_DIR / "processed"
 REPORTS_DIR = ROOT / "reports"
 FIGURES_DIR = REPORTS_DIR / "figures"
 
-# MovieLens 100K: 100.000 đánh giá, 943 người dùng, 1.682 phim, có thông tin phụ
-# của người dùng (tuổi, giới tính, nghề nghiệp) và thể loại phim.
-DATASET_URL = "https://files.grouplens.org/datasets/movielens/ml-100k.zip"
-DATASET_NAME = "ml-100k"
+# BioSNAP (Stanford SNAP): bộ dữ liệu mạng sinh học đa quan hệ của Decagon (Zitnik và cộng sự, 2018).
+BIOSNAP_BASE = "https://snap.stanford.edu/biodata/datasets"
+RAW_FILES = {
+    # tên file: đường dẫn tương đối tính từ BIOSNAP_BASE
+    "ppi": ("PP-Decagon_ppi.csv.gz", "10008/files/PP-Decagon_ppi.csv.gz"),
+    "targets": ("ChG-TargetDecagon_targets.csv.gz", "10015/files/ChG-TargetDecagon_targets.csv.gz"),
+    "polypharmacy": ("ChChSe-Decagon_polypharmacy.csv.gz", "10017/files/ChChSe-Decagon_polypharmacy.csv.gz"),
+}
 
-# Lọc k-core: giữ người dùng và phim có ít nhất K_CORE tương tác (lặp tới khi ổn định).
-K_CORE = 5
+# Giữ loại tác dụng phụ có ít nhất MIN_PAIRS_PER_RELATION cặp thuốc (như bài báo Decagon),
+# để mỗi loại đủ cạnh khi chia train / validation / test cho bài toán dự đoán liên kết.
+MIN_PAIRS_PER_RELATION = 500
 
-# Tỉ lệ chia train / validation / test theo thời gian (theo mốc timestamp toàn cục).
-SPLIT_RATIOS = (0.8, 0.1, 0.1)
-
-# Ngưỡng rating coi là phản hồi tích cực khi chuyển sang bài toán xếp hạng (implicit).
-POSITIVE_RATING = 4
-
-# Betweenness tính xấp xỉ bằng cách lấy mẫu K_BETWEENNESS đỉnh nguồn.
+# Betweenness trên đồ thị lớn tính xấp xỉ bằng cách lấy mẫu K_BETWEENNESS đỉnh nguồn.
 K_BETWEENNESS = 300
-TOP_N_CENTRALITY = 10
+TOP_N = 10
+TOP_RELATIONS = 5
 
 SEED = 42

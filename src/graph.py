@@ -1,35 +1,53 @@
-"""Mô hình hoá dữ liệu thành đồ thị hai phía người dùng – phim.
+"""Mô hình hoá Decagon thành mạng sinh học đa quan hệ.
 
-- Nút: người dùng (bipartite=0, thuộc tính tuổi, giới tính, nghề nghiệp) và phim
-  (bipartite=1, thuộc tính tên phim, thể loại).
-- Cạnh: một lượt đánh giá, vô hướng, trọng số là rating 1..5, kèm timestamp.
+- Nút: hai loại, thuốc (`drug:CID…`, mã STITCH) và protein (`protein:<Entrez>`).
+- Cạnh, ba lớp quan hệ:
+  * `ppi`: protein – protein, vô hướng, không trọng số;
+  * `drug_target`: thuốc → protein đích, có hướng (khi lan truyền coi như hai chiều), không trọng số;
+  * `se:<mã>`: thuốc – thuốc, vô hướng, mỗi loại tác dụng phụ là một loại quan hệ (hơn 900 loại).
+- Đồ thị tổng hợp: một cặp thuốc có thể mang nhiều loại tác dụng phụ; trong đồ thị đơn các loại gộp thành
+  một cạnh có trọng số `weight` = số loại tác dụng phụ của cặp.
 """
 
 import networkx as nx
 
-
-def user_node(user_id):
-    return f"u{user_id}"
+from .preprocess import drug_node, protein_node
 
 
-def item_node(item_id):
-    return f"i{item_id}"
+def build_layers(tables):
+    drugs, genes = tables["drugs"], tables["genes"]
+    drug_nodes = [drug_node(d) for d in drugs]
+    protein_nodes = [protein_node(g) for g in genes]
 
+    ppi = nx.Graph()
+    ppi.add_nodes_from(protein_nodes, node_type="protein")
+    ppi.add_edges_from(
+        (protein_node(a), protein_node(b))
+        for a, b in zip(tables["ppi"]["gene_1"], tables["ppi"]["gene_2"])
+    )
 
-def build_bipartite_graph(ratings, users, items):
-    graph = nx.Graph()
-    for row in users.itertuples(index=False):
-        graph.add_node(user_node(row.user_id), bipartite=0, age=row.age,
-                       gender=row.gender, occupation=row.occupation)
-    for row in items.itertuples(index=False):
-        graph.add_node(item_node(row.item_id), bipartite=1, title=row.title, genres=row.genres)
-    for row in ratings.itertuples(index=False):
-        graph.add_edge(user_node(row.user_id), item_node(row.item_id),
-                       weight=row.rating, timestamp=row.timestamp)
-    return graph
+    dti = nx.Graph()  # hai phía: thuốc có đích – protein là đích
+    target_drugs = sorted(set(tables["targets"]["drug"]))
+    target_genes = sorted(set(tables["targets"]["gene"]))
+    dti.add_nodes_from((drug_node(d) for d in target_drugs), node_type="drug")
+    dti.add_nodes_from((protein_node(g) for g in target_genes), node_type="protein")
+    dti.add_edges_from(
+        (drug_node(d), protein_node(g))
+        for d, g in zip(tables["targets"]["drug"], tables["targets"]["gene"])
+    )
 
+    ddi = nx.Graph()
+    ddi.add_nodes_from(drug_nodes, node_type="drug")
+    pair_counts = tables["poly"].groupby(["drug_1", "drug_2"]).size()
+    ddi.add_weighted_edges_from(
+        ((drug_node(a), drug_node(b), int(n)) for (a, b), n in pair_counts.items()),
+        weight="weight",
+    )
 
-def node_sets(graph):
-    users = [n for n, d in graph.nodes(data=True) if d["bipartite"] == 0]
-    items = [n for n, d in graph.nodes(data=True) if d["bipartite"] == 1]
-    return users, items
+    combined = nx.Graph()
+    combined.add_nodes_from(drug_nodes, node_type="drug")
+    combined.add_nodes_from(protein_nodes, node_type="protein")
+    combined.add_edges_from(ppi.edges, layer="ppi")
+    combined.add_edges_from(dti.edges, layer="drug_target")
+    combined.add_edges_from(ddi.edges, layer="ddi")
+    return {"ppi": ppi, "dti": dti, "ddi": ddi, "combined": combined}

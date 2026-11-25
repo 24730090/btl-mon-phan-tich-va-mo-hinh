@@ -1,213 +1,522 @@
 {
   "data": {
-    "raw_interactions": 100000,
-    "raw_users": 943,
-    "raw_items": 1682,
-    "missing_values_ratings": 0,
-    "duplicate_pairs_removed": 0,
-    "invalid_rows_removed": 0,
-    "noisy_items": 1,
-    "noisy_item_interactions_removed": 9,
-    "items_missing_video_release_date": 1682,
-    "k_core": 5,
-    "k_core_rounds": 1,
-    "k_core_interactions_removed": 713,
-    "interactions": 99278,
-    "users": 943,
-    "items": 1348,
-    "density": 0.0781001,
-    "first_timestamp": 874724710,
-    "last_timestamp": 893286638,
-    "rating_counts": {
-      "1": 5899,
-      "2": 11259,
-      "3": 26960,
-      "4": 34031,
-      "5": 21129
+    "raw_ppi_edges": 715612,
+    "raw_target_edges": 18690,
+    "raw_polypharmacy_rows": 4649441,
+    "raw_polypharmacy_pairs": 63473,
+    "raw_drugs_polypharmacy": 645,
+    "raw_side_effects": 1317,
+    "missing_values": 0,
+    "ppi_self_loops_removed": 0,
+    "ppi_duplicates_removed": 0,
+    "target_duplicates_removed": 0,
+    "poly_self_loops_removed": 0,
+    "poly_duplicates_removed": 0,
+    "min_pairs_per_relation": 500,
+    "side_effects_removed_rare": 354,
+    "rare_side_effect_rows_removed": 73154,
+    "drugs": 645,
+    "proteins": 19089,
+    "drugs_with_targets": 284,
+    "target_drugs_not_in_polypharmacy": 0,
+    "target_genes_not_in_ppi": 8,
+    "ppi_edges": 715612,
+    "target_edges": 18690,
+    "polypharmacy_rows": 4576287,
+    "polypharmacy_pairs": 63472,
+    "side_effects": 963
+  },
+  "components": {
+    "ppi": {
+      "nodes": 19089,
+      "edges": 715612,
+      "density": 0.00392793,
+      "components": 16,
+      "largest": 19065,
+      "largest_fraction": 0.998743,
+      "isolated_nodes": 8
+    },
+    "dti": {
+      "nodes": 3932,
+      "edges": 18690,
+      "density": 0.00241837,
+      "components": 12,
+      "largest": 3891,
+      "largest_fraction": 0.989573,
+      "isolated_nodes": 0
+    },
+    "ddi": {
+      "nodes": 645,
+      "edges": 63472,
+      "density": 0.305609,
+      "components": 1,
+      "largest": 645,
+      "largest_fraction": 1.0,
+      "isolated_nodes": 0
+    },
+    "combined": {
+      "nodes": 19734,
+      "edges": 797774,
+      "density": 0.00409734,
+      "components": 7,
+      "largest": 19720,
+      "largest_fraction": 0.999291,
+      "isolated_nodes": 0
     }
   },
-  "graph": {
-    "nodes": 2291,
-    "edges": 99278,
-    "is_bipartite": true,
-    "connected_components": 1,
-    "positive_edges": 55160
-  },
-  "split": {
-    "train": {
-      "interactions": 79422,
-      "users": 750,
-      "items": 1339,
-      "start": "1997-09-20",
-      "end": "1998-03-06"
+  "relations": {
+    "relations": 963,
+    "pairs_per_relation": {
+      "min": 502,
+      "max": 28568,
+      "mean": 4752.12,
+      "median": 2970.0
     },
-    "val": {
-      "interactions": 9928,
-      "users": 198,
-      "items": 1143,
-      "start": "1998-03-06",
-      "end": "1998-03-31",
-      "new_users": 116,
-      "new_items": 2,
-      "interactions_of_new_users": 8400
+    "size_power_law": {
+      "xmin": 6573,
+      "alpha": 2.99581,
+      "ks": 0.0989026,
+      "tail_size": 244,
+      "loglog_r2": 0.909994,
+      "tail_fraction": 0.253375
     },
-    "test": {
-      "interactions": 9928,
-      "users": 166,
-      "items": 1229,
-      "start": "1998-03-31",
-      "end": "1998-04-22",
-      "new_users": 97,
-      "new_items": 9,
-      "interactions_of_new_users": 8540
-    }
+    "pair_weight": {
+      "min": 1,
+      "max": 505,
+      "mean": 72.0993,
+      "median": 52.0
+    },
+    "pairs_with_over_100_relations_pct": 24.2059
   },
   "degree": {
-    "users": {
-      "min": 19,
-      "max": 648,
-      "mean": 105.279,
-      "median": 64.0
-    },
-    "items": {
-      "min": 5,
-      "max": 583,
-      "mean": 73.6484,
-      "median": 43.0
+    "stats": {
+      "ppi": {
+        "min": 0,
+        "max": 2519,
+        "mean": 74.9764,
+        "median": 33.0
+      },
+      "ddi": {
+        "min": 1,
+        "max": 599,
+        "mean": 196.812,
+        "median": 167.0
+      },
+      "drug_targets": {
+        "min": 1,
+        "max": 2840,
+        "mean": 65.8099,
+        "median": 11.0
+      },
+      "target_drugs": {
+        "min": 1,
+        "max": 94,
+        "mean": 5.12336,
+        "median": 1.0
+      }
     },
     "power_law": {
-      "users": {
-        "xmin": 258,
-        "alpha": 4.88578,
-        "ks": 0.0726426,
-        "tail_size": 88,
-        "loglog_r2": 0.982059,
-        "tail_fraction": 0.0933192
+      "ppi": {
+        "xmin": 325,
+        "alpha": 3.73084,
+        "ks": 0.0285673,
+        "tail_size": 710,
+        "loglog_r2": 0.994793,
+        "tail_fraction": 0.0372098
       },
-      "items": {
-        "xmin": 275,
-        "alpha": 5.30245,
-        "ks": 0.0724878,
-        "tail_size": 52,
-        "loglog_r2": 0.951189,
-        "tail_fraction": 0.0385757
+      "ddi": {
+        "xmin": 430,
+        "alpha": 9.47826,
+        "ks": 0.121709,
+        "tail_size": 68,
+        "loglog_r2": 0.921557,
+        "tail_fraction": 0.105426
+      },
+      "drug_targets": {
+        "xmin": 3,
+        "alpha": 1.39967,
+        "ks": 0.165861,
+        "tail_size": 215,
+        "loglog_r2": 0.694457,
+        "tail_fraction": 0.757042
+      },
+      "target_drugs": {
+        "xmin": 2,
+        "alpha": 1.58995,
+        "ks": 0.103882,
+        "tail_size": 731,
+        "loglog_r2": 0.590428,
+        "tail_fraction": 0.200384
       }
     }
   },
   "clustering": {
-    "standard_average": 0.0,
-    "bipartite_users": 0.0892247,
-    "bipartite_items": 0.0668351
+    "ppi_average": 0.233446,
+    "ppi_transitivity": 0.211407,
+    "ddi_average": 0.811456,
+    "ddi_transitivity": 0.62205,
+    "dti_standard_average": 0.0,
+    "dti_bipartite_drugs": 0.210332,
+    "dti_bipartite_proteins": 0.785631
   },
   "centrality": {
-    "low_degree_items_mean_closeness": 0.355781,
     "betweenness_k": 300,
-    "items_zero_betweenness": 0,
-    "betweenness_mean_users": 0.000885106,
-    "betweenness_mean_items": 0.000511455,
-    "betweenness_share_top_1pct": 0.21849,
-    "spearman_item_degree_betweenness": 0.97747
+    "spearman_ppi": 0.865834,
+    "spearman_ddi": 0.964427,
+    "top_1pct_share_ppi": 0.414021,
+    "top_1pct_share_ddi": 0.142353
   },
-  "top_items": [
-    {
-      "item_id": 50,
-      "title": "Star Wars (1977)",
-      "degree": 583,
-      "mean_rating": 4.36,
-      "degree_centrality": 0.6182,
-      "betweenness": 0.01361,
-      "closeness": 0.5256
-    },
-    {
-      "item_id": 258,
-      "title": "Contact (1997)",
-      "degree": 509,
-      "mean_rating": 3.8,
-      "degree_centrality": 0.5398,
-      "betweenness": 0.01589,
-      "closeness": 0.5081
-    },
-    {
-      "item_id": 100,
-      "title": "Fargo (1996)",
-      "degree": 508,
-      "mean_rating": 4.16,
-      "degree_centrality": 0.5387,
-      "betweenness": 0.01138,
-      "closeness": 0.507
-    },
-    {
-      "item_id": 181,
-      "title": "Return of the Jedi (1983)",
-      "degree": 507,
-      "mean_rating": 4.01,
-      "degree_centrality": 0.5376,
-      "betweenness": 0.00892,
-      "closeness": 0.5079
-    },
-    {
-      "item_id": 294,
-      "title": "Liar Liar (1997)",
-      "degree": 485,
-      "mean_rating": 3.16,
-      "degree_centrality": 0.5143,
-      "betweenness": 0.01556,
-      "closeness": 0.5019
-    },
-    {
-      "item_id": 286,
-      "title": "English Patient, The (1996)",
-      "degree": 481,
-      "mean_rating": 3.66,
-      "degree_centrality": 0.5101,
-      "betweenness": 0.01883,
-      "closeness": 0.5012
-    },
-    {
-      "item_id": 288,
-      "title": "Scream (1996)",
-      "degree": 478,
-      "mean_rating": 3.44,
-      "degree_centrality": 0.5069,
-      "betweenness": 0.01712,
-      "closeness": 0.5012
-    },
-    {
-      "item_id": 1,
-      "title": "Toy Story (1995)",
-      "degree": 452,
-      "mean_rating": 3.88,
-      "degree_centrality": 0.4793,
-      "betweenness": 0.00737,
-      "closeness": 0.4947
-    },
-    {
-      "item_id": 300,
-      "title": "Air Force One (1997)",
-      "degree": 431,
-      "mean_rating": 3.63,
-      "degree_centrality": 0.4571,
-      "betweenness": 0.01321,
-      "closeness": 0.4905
-    },
-    {
-      "item_id": 121,
-      "title": "Independence Day (ID4) (1996)",
-      "degree": 429,
-      "mean_rating": 3.44,
-      "degree_centrality": 0.4549,
-      "betweenness": 0.00645,
-      "closeness": 0.4898
-    }
-  ],
-  "temporal": {
-    "weeks": 32,
-    "peak_week": "1997-11-10",
-    "peak_week_interactions": 9033,
-    "median_weekly_interactions": 2515.0,
-    "users_span_under_1_hour_pct": 52.8102,
-    "users_span_under_1_day_pct": 67.7625,
-    "users_span_over_30_days_pct": 19.088,
-    "median_user_span_hours": 0.8225
+  "subgraph": {
+    "drugs": 6,
+    "proteins": 7,
+    "drug_drug_edges": 11,
+    "ppi_edges": 9,
+    "relations_shown": [
+      "arterial pressure NOS decreased",
+      "anaemia",
+      "Difficulty breathing",
+      "nausea",
+      "neumonia"
+    ]
+  },
+  "tables": {
+    "top_relations": [
+      {
+        "relation": "se:C0020649",
+        "name": "arterial pressure NOS decreased",
+        "pairs": 28568,
+        "drugs": 628,
+        "density": 0.137551
+      },
+      {
+        "relation": "se:C0002871",
+        "name": "anaemia",
+        "pairs": 27006,
+        "drugs": 626,
+        "density": 0.13003
+      },
+      {
+        "relation": "se:C0013404",
+        "name": "Difficulty breathing",
+        "pairs": 26037,
+        "drugs": 617,
+        "density": 0.125365
+      },
+      {
+        "relation": "se:C0027497",
+        "name": "nausea",
+        "pairs": 25190,
+        "drugs": 622,
+        "density": 0.121287
+      },
+      {
+        "relation": "se:C0032285",
+        "name": "neumonia",
+        "pairs": 24430,
+        "drugs": 611,
+        "density": 0.117627
+      },
+      {
+        "relation": "se:C0015672",
+        "name": "Fatigue",
+        "pairs": 24260,
+        "drugs": 608,
+        "density": 0.116809
+      },
+      {
+        "relation": "se:C0030193",
+        "name": "Pain",
+        "pairs": 23894,
+        "drugs": 606,
+        "density": 0.115046
+      },
+      {
+        "relation": "se:C0011991",
+        "name": "diarrhea",
+        "pairs": 23848,
+        "drugs": 608,
+        "density": 0.114825
+      },
+      {
+        "relation": "se:C0004093",
+        "name": "asthenia",
+        "pairs": 23515,
+        "drugs": 611,
+        "density": 0.113222
+      },
+      {
+        "relation": "se:C0042963",
+        "name": "emesis",
+        "pairs": 23043,
+        "drugs": 621,
+        "density": 0.110949
+      }
+    ],
+    "top_proteins": [
+      {
+        "protein": "351",
+        "degree": 2519,
+        "degree_centrality": 0.132,
+        "betweenness": 0.05715,
+        "closeness": 0.4982,
+        "targeting_drugs": 1
+      },
+      {
+        "protein": "1994",
+        "degree": 1986,
+        "degree_centrality": 0.104,
+        "betweenness": 0.03085,
+        "closeness": 0.4857,
+        "targeting_drugs": 0
+      },
+      {
+        "protein": "4914",
+        "degree": 1911,
+        "degree_centrality": 0.1001,
+        "betweenness": 0.01638,
+        "closeness": 0.4877,
+        "targeting_drugs": 0
+      },
+      {
+        "protein": "7157",
+        "degree": 1771,
+        "degree_centrality": 0.0928,
+        "betweenness": 0.016,
+        "closeness": 0.4922,
+        "targeting_drugs": 1
+      },
+      {
+        "protein": "728378",
+        "degree": 1556,
+        "degree_centrality": 0.0815,
+        "betweenness": 0.01148,
+        "closeness": 0.4583,
+        "targeting_drugs": 2
+      },
+      {
+        "protein": "3320",
+        "degree": 1494,
+        "degree_centrality": 0.0783,
+        "betweenness": 0.01115,
+        "closeness": 0.4836,
+        "targeting_drugs": 0
+      },
+      {
+        "protein": "653269",
+        "degree": 1479,
+        "degree_centrality": 0.0775,
+        "betweenness": 0.0086,
+        "closeness": 0.4507,
+        "targeting_drugs": 2
+      },
+      {
+        "protein": "445582",
+        "degree": 1474,
+        "degree_centrality": 0.0772,
+        "betweenness": 0.00873,
+        "closeness": 0.4514,
+        "targeting_drugs": 2
+      },
+      {
+        "protein": "8452",
+        "degree": 1471,
+        "degree_centrality": 0.0771,
+        "betweenness": 0.01274,
+        "closeness": 0.4769,
+        "targeting_drugs": 0
+      },
+      {
+        "protein": "653781",
+        "degree": 1453,
+        "degree_centrality": 0.0761,
+        "betweenness": 0.00817,
+        "closeness": 0.4494,
+        "targeting_drugs": 2
+      }
+    ],
+    "top_drugs": [
+      {
+        "drug": "CID000004594",
+        "degree": 599,
+        "side_effect_types": 76432,
+        "degree_centrality": 0.9301,
+        "betweenness": 0.02266,
+        "closeness": 0.9347,
+        "targets": 1
+      },
+      {
+        "drug": "CID000001983",
+        "degree": 578,
+        "side_effect_types": 65225,
+        "degree_centrality": 0.8975,
+        "betweenness": 0.01895,
+        "closeness": 0.907,
+        "targets": 16
+      },
+      {
+        "drug": "CID000000853",
+        "degree": 576,
+        "side_effect_types": 67442,
+        "degree_centrality": 0.8944,
+        "betweenness": 0.02285,
+        "closeness": 0.9045,
+        "targets": 0
+      },
+      {
+        "drug": "CID000003883",
+        "degree": 552,
+        "side_effect_types": 67530,
+        "degree_centrality": 0.8571,
+        "betweenness": 0.0112,
+        "closeness": 0.875,
+        "targets": 3
+      },
+      {
+        "drug": "CID000005039",
+        "degree": 549,
+        "side_effect_types": 63639,
+        "degree_centrality": 0.8525,
+        "betweenness": 0.01274,
+        "closeness": 0.8714,
+        "targets": 1
+      },
+      {
+        "drug": "CID000003958",
+        "degree": 544,
+        "side_effect_types": 69349,
+        "degree_centrality": 0.8447,
+        "betweenness": 0.01,
+        "closeness": 0.8656,
+        "targets": 0
+      },
+      {
+        "drug": "CID000004679",
+        "degree": 537,
+        "side_effect_types": 62773,
+        "degree_centrality": 0.8339,
+        "betweenness": 0.00879,
+        "closeness": 0.8575,
+        "targets": 2
+      },
+      {
+        "drug": "CID000005732",
+        "degree": 537,
+        "side_effect_types": 68478,
+        "degree_centrality": 0.8339,
+        "betweenness": 0.01007,
+        "closeness": 0.8575,
+        "targets": 19
+      },
+      {
+        "drug": "CID000054454",
+        "degree": 537,
+        "side_effect_types": 52898,
+        "degree_centrality": 0.8339,
+        "betweenness": 0.00953,
+        "closeness": 0.8575,
+        "targets": 4
+      },
+      {
+        "drug": "CID000002771",
+        "degree": 536,
+        "side_effect_types": 65444,
+        "degree_centrality": 0.8323,
+        "betweenness": 0.01223,
+        "closeness": 0.8564,
+        "targets": 184
+      }
+    ],
+    "top_bridges": [
+      {
+        "node": "drug:CID000000271",
+        "type": "drug",
+        "degree": 3068,
+        "betweenness": 0.08877,
+        "ppi_degree": 0,
+        "ddi_degree": 228,
+        "target_degree": 2840
+      },
+      {
+        "node": "protein:351",
+        "type": "protein",
+        "degree": 2520,
+        "betweenness": 0.05188,
+        "ppi_degree": 2519,
+        "ddi_degree": 0,
+        "target_degree": 1
+      },
+      {
+        "node": "protein:1994",
+        "type": "protein",
+        "degree": 1986,
+        "betweenness": 0.02545,
+        "ppi_degree": 1986,
+        "ddi_degree": 0,
+        "target_degree": 0
+      },
+      {
+        "node": "protein:7157",
+        "type": "protein",
+        "degree": 1772,
+        "betweenness": 0.02361,
+        "ppi_degree": 1771,
+        "ddi_degree": 0,
+        "target_degree": 1
+      },
+      {
+        "node": "protein:2885",
+        "type": "protein",
+        "degree": 1220,
+        "betweenness": 0.01341,
+        "ppi_degree": 1220,
+        "ddi_degree": 0,
+        "target_degree": 0
+      },
+      {
+        "node": "protein:7316",
+        "type": "protein",
+        "degree": 1294,
+        "betweenness": 0.01327,
+        "ppi_degree": 1294,
+        "ddi_degree": 0,
+        "target_degree": 0
+      },
+      {
+        "node": "protein:1956",
+        "type": "protein",
+        "degree": 1270,
+        "betweenness": 0.01327,
+        "ppi_degree": 1270,
+        "ddi_degree": 0,
+        "target_degree": 0
+      },
+      {
+        "node": "protein:4914",
+        "type": "protein",
+        "degree": 1911,
+        "betweenness": 0.01175,
+        "ppi_degree": 1911,
+        "ddi_degree": 0,
+        "target_degree": 0
+      },
+      {
+        "node": "protein:5566",
+        "type": "protein",
+        "degree": 1227,
+        "betweenness": 0.01151,
+        "ppi_degree": 1226,
+        "ddi_degree": 0,
+        "target_degree": 1
+      },
+      {
+        "node": "protein:7514",
+        "type": "protein",
+        "degree": 1369,
+        "betweenness": 0.01001,
+        "ppi_degree": 1369,
+        "ddi_degree": 0,
+        "target_degree": 0
+      }
+    ]
   }
 }

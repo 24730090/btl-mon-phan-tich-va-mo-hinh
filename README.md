@@ -1,6 +1,8 @@
-# Graph Neural Networks trong hệ khuyến nghị: Dynamic Graph Neural Networks Learning
+# Dự đoán liên kết đa quan hệ trên mạng sinh học bằng Graph Autoencoder
 
-Đồ án môn **Phân tích và mô hình mạng xã hội (IE233)**, lớp IE233.G11.CN1.CNTT, CITD – Trường ĐH Công nghệ Thông tin, ĐHQG-HCM. Giảng viên: thầy Hà Lê Hoài Trung. Đề tài: Bài tập 01 «Graph Neural Networks in Modern Recommender Systems: Dynamic Graph Neural Networks Learning», dữ liệu MovieLens.
+Đồ án môn **Phân tích và mô hình mạng xã hội (IE233)**, lớp IE233.G11.CN1.CNTT, CITD – Trường ĐH Công nghệ Thông tin, ĐHQG-HCM. Giảng viên: thầy Hà Lê Hoài Trung.
+
+Đề tài: Bài tập 12 «Graph Neural Networks in Predicting Protein Function and Interactions» cho «From Representation Learning to Multirelational Link Prediction in Biological Networks with Graph Autoencoders». Dữ liệu: Decagon (BioSNAP, Stanford).
 
 ## Nhóm
 
@@ -13,120 +15,97 @@
 
 ## Bài toán
 
-Hệ khuyến nghị dự đoán người dùng sẽ thích những phim nào tiếp theo. Tương tác người dùng – phim tự nhiên là một đồ thị, nên GNN có thể học biểu diễn của người dùng và phim bằng cách lan truyền thông tin qua các cạnh (message passing), thay vì chỉ nhìn từng cặp riêng lẻ như Matrix Factorization. Trong thực tế đồ thị này thay đổi theo thời gian: người dùng mới xuất hiện, sở thích dịch chuyển, phim mới ra. Đồ án làm trước trên đồ thị tĩnh (baseline), sau đó mở rộng sang mô hình động dùng thông tin thời gian của từng cạnh.
+Mạng lưới sinh học có nhiều loại thực thể và nhiều loại quan hệ: protein tương tác với protein, thuốc nhắm vào protein, hai thuốc dùng chung gây ra một tác dụng phụ nào đó. Các phương pháp truyền thống thường chỉ xử lý một loại quan hệ. Hướng của đồ án là dùng Graph Autoencoder (GAE) hoặc Variational GAE (VGAE): bộ mã hoá nén cấu trúc đồ thị vào không gian nhúng, bộ giải mã đa quan hệ dự đoán xác suất tồn tại của từng loại liên kết giữa các thực thể.
 
-Mục đích dự đoán: **xếp hạng (ranking)** top-K phim cho mỗi người dùng, tương đương dự đoán liên kết người dùng → phim trong tương lai. Rating ≥ 4 được coi là phản hồi tích cực khi huấn luyện dạng implicit.
+Bài toán cụ thể: **dự đoán liên kết đa quan hệ**. Với cặp thuốc (A, B) và một loại tác dụng phụ r, dự đoán (A, r, B) có tồn tại không. Dự đoán các cặp thuốc – đích và protein – protein còn thiếu cũng cùng khung này.
+
+Giai đoạn hiện tại là phần dữ liệu và phân tích đồ thị. **Chưa huấn luyện mô hình nào, chưa có kết quả mô hình** (xem mục «Hướng mô hình»).
 
 ## Mô hình hoá mạng
 
 | Thành phần | Trong đồ án |
 |---|---|
-| Nút | Hai loại: **người dùng** (thông tin phụ: tuổi, giới tính, nghề nghiệp) và **phim** (thông tin phụ: tên, năm, 19 thể loại) |
-| Cạnh | Một lượt người dùng đánh giá một phim; chỉ nối người dùng với phim nên đồ thị **hai phía (bipartite)** |
-| Hướng | **Vô hướng** khi lan truyền (thông tin đi cả hai chiều người dùng ↔ phim) |
-| Trọng số | **Rating 1..5** |
-| Thời gian | Mỗi cạnh mang **timestamp**; nhìn theo thời gian, dữ liệu là chuỗi sự kiện (người dùng, phim, thời điểm, rating) dùng cho mô hình động |
+| Nút | Hai loại: **thuốc** (mã STITCH `CID…`) và **protein** (mã gene Entrez). Dữ liệu không kèm tên thuốc, tên protein hay đặc trưng nút |
+| Cạnh | Ba lớp quan hệ: **protein – protein** (`ppi`), **thuốc → protein đích** (`drug_target`), **thuốc – thuốc theo loại tác dụng phụ** (mỗi loại tác dụng phụ là một loại quan hệ riêng, `se:<mã>`) |
+| Hướng | `ppi` và thuốc – thuốc: **vô hướng** (file gốc lưu mỗi cạnh một chiều, khi dựng đồ thị coi như hai chiều). `drug_target`: **có hướng** thuốc → protein, khi lan truyền thông tin dùng cả hai chiều |
+| Trọng số | Mỗi quan hệ là **có / không**, không trọng số. Khi gộp các loại tác dụng phụ của một cặp thuốc thành một cạnh để tính độ đo, trọng số cạnh = số loại tác dụng phụ của cặp |
+| Dạng dữ liệu cho mô hình | Bảng bộ ba (chủ thể, quan hệ, đối tượng), sinh ra ở `data/processed/triples.csv.gz` |
 
-![Đồ thị con minh hoạ](reports/figures/bipartite_sample.png)
+Đồ thị là **mạng đa quan hệ không đồng nhất (multi-relational heterogeneous network)**, tĩnh (dữ liệu không có thời gian).
 
-## Dữ liệu: MovieLens 100K
+Đồ thị con: 6 thuốc có nhiều protein đích nhất, 7 protein đích, cạnh thuốc – thuốc tô màu theo 5 loại tác dụng phụ phổ biến nhất.
 
-Nguồn: [GroupLens](https://grouplens.org/datasets/movielens/100k/). Các file dùng: `u.data` (User_ID, Item_ID, Rating, Timestamp), `u.user` (thông tin phụ người dùng), `u.item` (thông tin phụ phim).
+![Đồ thị con nhiều quan hệ](reports/figures/multirelational_subgraph.png)
 
-Tiền xử lý (`src/preprocess.py`): kiểm tra ô thiếu, cặp trùng, rating/timestamp không hợp lệ (đều bằng 0 trong bản gốc); bỏ 1 phim nhiễu (tên «unknown», không có ngày phát hành, 9 tương tác); bỏ cột `video_release_date` trống hoàn toàn; lọc 5-core (bỏ 713 tương tác của phim có dưới 5 lượt đánh giá). Sau xử lý còn **99,278 tương tác, 943 người dùng, 1,348 phim**, mật độ 7.81%, đồ thị liên thông (1 thành phần).
+## Dữ liệu: Decagon (BioSNAP)
+
+Nguồn: [Stanford BioSNAP](https://snap.stanford.edu/biodata/), bộ dữ liệu của Decagon (Zitnik, Agrawal, Leskovec, 2018). Ba file dùng, tải về `data/raw/` bằng `src/download.py`:
+
+| File | Nội dung |
+|---|---|
+| [`PP-Decagon_ppi.csv.gz`](https://snap.stanford.edu/biodata/datasets/10008/10008-PP-Decagon.html) | Cặp protein có tương tác vật lý hoặc liên quan chức năng (hai mã gene Entrez) |
+| [`ChG-TargetDecagon_targets.csv.gz`](https://snap.stanford.edu/biodata/datasets/10015/10015-ChG-TargetDecagon.html) | Thuốc và protein đích của thuốc (mã STITCH, mã gene) |
+| [`ChChSe-Decagon_polypharmacy.csv.gz`](https://snap.stanford.edu/biodata/datasets/10017/10017-ChChSe-Decagon.html) | Cặp thuốc và tác dụng phụ khi dùng chung (mã STITCH ×2, mã và tên tác dụng phụ) |
+
+Dữ liệu đủ nhẹ để chạy nguyên bản trên một máy, **không lấy mẫu con**. Dữ liệu thô và dữ liệu đã xử lý nằm trong `data/`, không đưa lên repo; `python -m src.pipeline` tải và sinh lại.
+
+Tiền xử lý (`src/preprocess.py`): kiểm tra ô thiếu, vòng lặp, cạnh trùng và cạnh lưu hai chiều (đều không có trong dữ liệu gốc); bỏ 354 loại tác dụng phụ hiếm (dưới 500 cặp thuốc, cách lọc của bài báo Decagon, để mỗi loại đủ cạnh khi chia train / validation / test); chuẩn hoá cạnh vô hướng về dạng (nhỏ, lớn); đổi sang bộ ba. Sau xử lý còn **645 thuốc, 19,089 protein**, protein – protein 715,612 cạnh, thuốc – đích 18,690 cạnh (284 thuốc có đích), thuốc – thuốc **963 loại quan hệ** trên 63,472 cặp thuốc (4,576,287 cạnh theo loại). Một cặp thuốc trong 63,473 cặp ban đầu chỉ có tác dụng phụ hiếm nên bị loại cùng chúng.
 
 Số liệu đầy đủ của lần chạy gần nhất: [`reports/summary.md`](reports/summary.md) (bản máy đọc: `reports/summary.json`).
 
 ## Phân tích đồ thị (các độ đo đã học trên lớp)
 
-**Bậc và histogram bậc.** Bậc người dùng: nhỏ nhất 19, trung vị 64, trung bình 105.3, lớn nhất 648. Bậc phim: nhỏ nhất 5, trung vị 43, trung bình 73.6, lớn nhất 583. Trung bình lớn hơn trung vị nhiều: phân bố lệch phải, một số ít nút có rất nhiều tương tác.
+**Phân bố theo loại quan hệ.** Số cặp thuốc mỗi loại tác dụng phụ: nhỏ nhất 502, trung vị 2,970, trung bình 4,752, lớn nhất 28,568 («arterial pressure NOS decreased»). Quan hệ phổ biến nhất phủ khoảng 14% mọi cặp thuốc có thể có (mật độ 0.138). Mỗi cặp thuốc có trung vị 52 loại tác dụng phụ, 24.2% số cặp có trên 100 loại. Phân bố kích thước loại quan hệ có đuôi dài: từ 6,573 cặp trở lên (25% số loại) khớp luật lũy thừa với α = 3.00 (KS 0.099, R² log-log 0.910).
+
+![Phân bố loại quan hệ](reports/figures/relation_distribution.png)
+
+**Thành phần liên thông.** Mạng protein – protein có 16 thành phần, thành phần lớn nhất chiếm 99.87% (19,065 nút), 8 nút cô lập là protein đích không có trong file PPI. Mạng thuốc – thuốc liên thông hoàn toàn, mật độ 0.3056 (rất dày). Mạng tổng hợp ba lớp có 7 thành phần, thành phần lớn nhất 99.93%.
+
+**Bậc và luật lũy thừa.** Bậc protein trong PPI: trung vị 33, trung bình 75.0, lớn nhất 2,519, tức lệch phải mạnh. Phần đuôi từ bậc 325 (4% số nút) khớp luật lũy thừa tốt: α = 3.73, KS 0.029, R² log-log 0.995; phần thân cong xuống nên là đuôi dài chứ không phải luật lũy thừa thuần. Bậc thuốc trong mạng thuốc – thuốc: trung vị 167, lớn nhất 599 trên 645 thuốc; mạng quá dày nên bậc không thể vượt 644 và đuôi bị chặn, **không** theo luật lũy thừa (α = 9.48, KS 0.122). Số protein đích mỗi thuốc: trung vị 11 nhưng lớn nhất 2,840 (thuốc `CID000000271` có 2,840 đích, thuốc đứng thứ hai chỉ có 253); số thuốc nhắm vào mỗi protein đích: trung vị 1, lớn nhất 94. Hai phân bố thuốc – đích đều có đuôi dài nhưng khớp đường thẳng kém (R² 0.694 và 0.590), không kết luận được luật lũy thừa.
 
 ![Histogram bậc](reports/figures/degree_histogram.png)
 
-**Có tuân theo luật lũy thừa không.** Vẽ CCDF trên log-log và ước lượng số mũ α theo MLE, chọn x_min theo khoảng cách KS nhỏ nhất. Chỉ phần đuôi khớp đường thẳng: người dùng từ bậc 258 (9% số nút, α = 4.89), phim từ bậc 275 (4% số nút, α = 5.30). Phần lớn phân bố cong xuống trên log-log, nên dữ liệu **có đuôi dài nhưng không phải luật lũy thừa thuần**; α ≈ 5 cũng dốc hơn nhiều so với khoảng 2–3 thường gặp ở mạng scale-free. Hệ quả cho mô hình: phim phổ biến chiếm nhiều cạnh (popularity bias), cần chuẩn hoá theo bậc khi lan truyền như trong LightGCN.
-
 ![CCDF log-log](reports/figures/degree_ccdf_loglog.png)
 
-**Hệ số phân cụm.** Đồ thị hai phía không có tam giác nên hệ số phân cụm thường bằng 0.0000. Dùng hệ số phân cụm hai phía (đo mức chồng lấn láng giềng giữa các nút cùng phía): người dùng 0.0892, phim 0.0668.
+**Hệ số phân cụm.** Mạng PPI: trung bình 0.2334, transitivity 0.2114, trong khi mật độ chỉ 0.0039, nên các protein có xu hướng tạo cụm (hai láng giềng của một protein hay tương tác với nhau). Mạng thuốc – thuốc: trung bình 0.8115, transitivity 0.6220 (mật độ 0.3056). Mạng thuốc – đích là đồ thị hai phía nên không có tam giác (hệ số thường 0.0000); hệ số phân cụm hai phía: thuốc 0.2103, protein 0.7856, nghĩa là các protein đích hay được cùng một nhóm thuốc nhắm vào.
 
-**Độ trung tâm.** Degree centrality (chuẩn hoá theo số nút phía bên kia), betweenness xấp xỉ bằng 300 đỉnh nguồn lấy mẫu, closeness tính cho 10 phim nhiều tương tác nhất:
+**Độ trung tâm.** Degree, betweenness và closeness centrality; betweenness của mạng PPI và mạng tổng hợp xấp xỉ bằng 300 đỉnh nguồn lấy mẫu, của mạng thuốc – thuốc tính chính xác. 1% nút có betweenness cao nhất chiếm 41% tổng betweenness ở mạng PPI và 14% ở mạng thuốc – thuốc. Tương quan Spearman giữa bậc và betweenness: PPI 0.866, thuốc – thuốc 0.964, nghĩa là nút bậc cao cũng là cầu nối chính. Protein bậc cao nhất trong PPI là gene 351 (bậc 2,519, degree centrality 0.132, betweenness 0.05715). Trong mạng tổng hợp ba lớp, nút có betweenness cao nhất là thuốc `CID000000271` (0.08877, 2,840 đích), nối lớp thuốc – thuốc với lớp protein.
 
-| Phim | Bậc | Degree centrality | Betweenness | Closeness |
-|---|---|---|---|---|
-| Star Wars (1977) | 583 | 0.6182 | 0.01361 | 0.5256 |
-| Contact (1997) | 509 | 0.5398 | 0.01589 | 0.5081 |
-| Fargo (1996) | 508 | 0.5387 | 0.01138 | 0.507 |
-| Return of the Jedi (1983) | 507 | 0.5376 | 0.00892 | 0.5079 |
-| Liar Liar (1997) | 485 | 0.5143 | 0.01556 | 0.5019 |
+![Bậc và betweenness](reports/figures/degree_vs_betweenness.png)
 
-Closeness trung bình của 10 phim ít tương tác nhất là 0.3558. Tương quan Spearman giữa bậc và betweenness của phim là 0.977, và 1% nút có betweenness cao nhất chiếm 22% tổng betweenness: phim phổ biến vừa là hub vừa là cầu nối chính giữa các nhóm người dùng.
+## Hướng mô hình (kế hoạch, chưa thực hiện)
 
-![Bậc và betweenness](reports/figures/item_degree_vs_betweenness.png)
+Theo yêu cầu của đề, các bước sau chưa làm và **chưa có kết quả nào**:
 
-**Tương tác theo thời gian.** Dữ liệu trải 32 tuần (20/09/1997 – 22/04/1998), trung vị 2,515 tương tác/tuần, tuần cao nhất (bắt đầu 10/11/1997) có 9,033 tương tác.
+1. **Dữ liệu:** bộ ba (chủ thể, quan hệ, đối tượng) đã có; còn chia cạnh thành train / validation / test cho từng loại quan hệ.
+2. **Bộ mã hoá:** 2 lớp R-GCN (Relational GCN) gộp thông tin từ nhiều loại cạnh thành ma trận nhúng Z. Nút không có đặc trưng nên dùng one-hot hoặc nhúng học được.
+3. **Bộ giải mã:** DistMult, điểm của (u, r, v) là tích ba vector nhúng của u, v và tham số quan hệ r; Decagon dùng bộ giải mã tensor theo từng loại tác dụng phụ để so sánh.
+4. **Lấy mẫu âm:** với mỗi cạnh thật (u, r, v) tạo cạnh giả (u, r, v') bằng cách thay ngẫu nhiên nút đích.
+5. **Huấn luyện:** hàm mất mát GAE (tái tạo cạnh), thêm KL divergence nếu dùng VGAE.
+6. **So sánh và đánh giá:** GAE và VGAE, ổn định khi dữ liệu có nhiễu; AUROC, AUPRC và AP@k trên tập test, đường ROC riêng cho 5 loại quan hệ phổ biến nhất; t-SNE không gian nhúng Z; phân tích một ví dụ cụ thể (vì sao cặp có điểm cao) dựa trên các nút láng giềng được tổng hợp.
 
-![Tương tác theo thời gian](reports/figures/interactions_over_time.png)
+Phần này cần thêm thư viện học sâu (PyTorch hoặc PyTorch Geometric), chưa cài trong `requirements.txt`.
 
-Khoảng thời gian từ lượt đánh giá đầu đến lượt cuối của mỗi người dùng có trung vị 49 phút: 52.8% người dùng đánh giá xong trong dưới 1 giờ, 67.8% dưới 1 ngày, chỉ 19.1% hoạt động trên 30 ngày. Timestamp của MovieLens là lúc người dùng chấm điểm trên web, phần lớn theo một phiên, chứ không phải lúc xem phim; mô hình động chỉ học được tiến hoá sở thích từ nhóm người dùng hoạt động lâu.
-
-![Khoảng thời gian hoạt động](reports/figures/user_activity_span.png)
-
-**Chia tập theo thời gian** (80/10/10 theo mốc timestamp toàn cục, không rò rỉ tương lai vào train):
-
-| Tập | Tương tác | Người dùng | Phim | Từ | Đến | Người dùng mới (chưa có trong train) |
-|---|---|---|---|---|---|---|
-| train | 79,422 | 750 | 1,339 | 1997-09-20 | 1998-03-06 | — |
-| val | 9,928 | 198 | 1,143 | 1998-03-06 | 1998-03-31 | 116 |
-| test | 9,928 | 166 | 1,229 | 1998-03-31 | 1998-04-22 | 97 |
-
-Hơn nửa người dùng ở val và test chưa từng xuất hiện trong train (cold-start). Khi đánh giá sẽ báo riêng hai nhóm: người dùng đã có lịch sử và người dùng mới; mô hình tĩnh không có embedding cho người dùng mới, còn mô hình động dạng inductive (TGN, TGAT) xử lý được.
-
-## Kế hoạch theo rubric
-
-| Mục | Điểm | Nội dung | Trạng thái |
-|---|---|---|---|
-| 1. Giới thiệu bài toán | 1 | Vai trò GNN trong hệ khuyến nghị, tính động của đồ thị, mô hình hoá mạng | Đã có phần mô hình hoá |
-| 2. Dữ liệu | 1 | Mô tả cột, tiền xử lý, phân bố tương tác theo thời gian, phân bố bậc và luật lũy thừa | Xong bước đầu (repo này) |
-| 3. Cơ sở lý thuyết & model | 2 | Static GNN (GCN, GraphSAGE, LightGCN) và Dynamic GNN (TGN, TGAT); ego-network, encoder, message passing, hàm tương đồng | Đang đọc tài liệu |
-| 4. Hiện thực chương trình | 4 | Baseline Matrix Factorization, LightGCN (PyTorch Geometric) so với TGN; neighbor sampling; dropout / LayerNorm chống over-smoothing; so sánh Recall@20, NDCG@20; diễn giải vai trò của thời gian | Chưa làm |
-| Trình bày | 2 | Báo cáo theo khung 5 chương của môn, slide, demo chạy chương trình | Chưa làm |
-
-## Cấu trúc thư mục
+## Cấu trúc và cách chạy
 
 ```
-src/
-  config.py       đường dẫn, tham số (k-core, tỉ lệ chia, seed)
-  download.py     tải và giải nén MovieLens 100K
-  preprocess.py   làm sạch, lọc k-core, ghi data/processed/
-  graph.py        dựng đồ thị hai phía networkx
-  split.py        chia train/val/test theo thời gian
-  eda.py          bậc, luật lũy thừa, phân cụm, độ trung tâm, thời gian, vẽ hình
-  pipeline.py     chạy toàn bộ các bước trên
-reports/
-  figures/        hình sinh ra từ pipeline
-  summary.md      tóm tắt số liệu (sinh tự động)
-  summary.json
-data/             dữ liệu tải về và đã xử lý (không đưa lên git)
+src/download.py     tải 3 file từ BioSNAP vào data/raw
+src/preprocess.py   làm sạch, lọc loại quan hệ hiếm, sinh bộ ba
+src/graph.py        dựng các lớp đồ thị và đồ thị tổng hợp (networkx)
+src/eda.py          phân tích đồ thị, vẽ hình
+src/pipeline.py     chạy toàn bộ, ghi reports/summary.{md,json}
 ```
 
-## Cách chạy
-
-```bash
-python -m venv .venv && source .venv/bin/activate
+```
 pip install -r requirements.txt
-python -m src.pipeline
+python -m src.pipeline      # từ gốc repo, khoảng 6 phút
 ```
 
-Lần đầu chạy tải khoảng 5 MB dữ liệu; cả pipeline chạy dưới 1 phút trên CPU. Hình nằm ở `reports/figures/`, số liệu ở `reports/summary.md`.
+Cần Python 3, pandas, numpy, scipy, networkx, matplotlib. Phần chậm nhất là betweenness của mạng PPI và mạng tổng hợp.
 
-## Tiến độ
+## Tài liệu tham khảo
 
-- [x] Chọn đề tài và dữ liệu (MovieLens)
-- [x] Tải, tiền xử lý dữ liệu, mô hình hoá đồ thị hai phía
-- [x] Phân tích đồ thị: bậc, luật lũy thừa, phân cụm, độ trung tâm, phân bố theo thời gian
-- [x] Chia tập theo thời gian
-- [ ] Baseline Matrix Factorization
-- [ ] LightGCN (đồ thị tĩnh)
-- [ ] Dynamic GNN (TGN)
-- [ ] So sánh Recall@K, NDCG@K và diễn giải
-- [ ] Báo cáo, slide, demo
+- Zitnik, Agrawal, Leskovec. *Modeling polypharmacy side effects with graph convolutional networks*. Bioinformatics, 2018 (Decagon).
+- Kipf, Welling. *Variational Graph Auto-Encoders*. 2016.
+- Schlichtkrull và cộng sự. *Modeling Relational Data with Graph Convolutional Networks* (R-GCN). 2018.
+- Marinka Zitnik, Rok Sosič, Sagar Maheshwari, Jure Leskovec. *BioSNAP Datasets: Stanford Biomedical Network Dataset Collection*. http://snap.stanford.edu/biodata

@@ -1,6 +1,6 @@
-"""Phân tích khám phá trên đồ thị người dùng – phim bằng các độ đo đã học trên lớp:
-bậc và histogram bậc, kiểm tra luật lũy thừa, hệ số phân cụm (bản cho đồ thị hai phía),
-degree / betweenness / closeness centrality, và phân bố tương tác theo thời gian.
+"""Phân tích khám phá mạng sinh học đa quan hệ bằng các độ đo đã học trên lớp:
+thống kê theo loại quan hệ, bậc và luật lũy thừa, thành phần liên thông, hệ số phân cụm,
+degree / betweenness / closeness centrality, và hình đồ thị con nhiều quan hệ.
 """
 
 import matplotlib
@@ -10,13 +10,16 @@ import matplotlib.pyplot as plt
 import networkx as nx
 import numpy as np
 import pandas as pd
+import scipy.sparse as sp
+from matplotlib.patches import FancyArrowPatch
 from networkx.algorithms import bipartite
 
-from .config import FIGURES_DIR, K_BETWEENNESS, SEED, TOP_N_CENTRALITY
-from .graph import item_node, node_sets, user_node
+from .config import FIGURES_DIR, K_BETWEENNESS, SEED, TOP_N, TOP_RELATIONS
+from .preprocess import drug_node
 
-USER_COLOR = "#4c78a8"
-ITEM_COLOR = "#f58518"
+DRUG_COLOR = "#f58518"
+PROTEIN_COLOR = "#4c78a8"
+RELATION_COLORS = ["#d62728", "#2ca02c", "#9467bd", "#8c564b", "#e377c2", "#17becf"]
 
 
 def save(fig, name):
@@ -27,57 +30,62 @@ def save(fig, name):
 
 def describe(values):
     values = np.asarray(values)
+    return {"min": int(values.min()), "max": int(values.max()),
+            "mean": float(values.mean()), "median": float(np.median(values))}
+
+
+# ---------------------------------------------------------------- loại quan hệ
+
+def relation_analysis(tables, layers):
+    poly, relations = tables["poly"], tables["relations"]
+    ddi = relations[relations["kind"] == "drug-drug"].sort_values(
+        ["edges", "relation"], ascending=[False, True]).reset_index(drop=True)
+    sizes = ddi["edges"].to_numpy()
+    n_drugs = layers["ddi"].number_of_nodes()
+    possible_pairs = n_drugs * (n_drugs - 1) / 2
+
+    rows = []
+    for row in ddi.head(TOP_N).itertuples(index=False):
+        subset = poly[poly["se_id"] == row.relation.removeprefix("se:")]
+        involved = len(set(subset["drug_1"]) | set(subset["drug_2"]))
+        rows.append({"relation": row.relation, "name": row.name, "pairs": int(row.edges),
+                     "drugs": involved, "density": float(row.edges / possible_pairs)})
+    top_table = pd.DataFrame(rows)
+
+    pair_weights = np.array([d["weight"] for _, _, d in layers["ddi"].edges(data=True)])
+
+    fig, axes = plt.subplots(1, 3, figsize=(16, 5.2), gridspec_kw={"width_ratios": [1.35, 1, 1]})
+    top = ddi.head(20).iloc[::-1]
+    axes[0].barh(top["name"], top["edges"], color=DRUG_COLOR)
+    axes[0].set_xlabel("Số cặp thuốc có tác dụng phụ này")
+    axes[0].set_title("20 loại tác dụng phụ phổ biến nhất")
+    axes[0].tick_params(axis="y", labelsize=8)
+    axes[1].loglog(np.arange(1, len(sizes) + 1), sizes, ".", ms=4, color=DRUG_COLOR)
+    axes[1].set_xlabel("Hạng của loại quan hệ (log)")
+    axes[1].set_ylabel("Số cặp thuốc (log)")
+    axes[1].set_title(f"Kích thước {len(sizes)} loại quan hệ")
+    axes[2].hist(pair_weights, bins=50, color=DRUG_COLOR, edgecolor="white")
+    axes[2].set_xlabel("Số loại tác dụng phụ của một cặp thuốc")
+    axes[2].set_ylabel("Số cặp thuốc")
+    axes[2].set_title("Số quan hệ trên mỗi cặp thuốc")
+    save(fig, "relation_distribution.png")
+
     return {
-        "min": int(values.min()), "max": int(values.max()),
-        "mean": float(values.mean()), "median": float(np.median(values)),
+        "relations": len(sizes),
+        "pairs_per_relation": describe(sizes),
+        "size_power_law": fit_power_law(sizes),
+        "pair_weight": describe(pair_weights),
+        "pairs_with_over_100_relations_pct": float((pair_weights > 100).mean() * 100),
+        "top_table": top_table,
     }
 
 
 # ---------------------------------------------------------------- bậc
 
-def degree_analysis(graph):
-    users, items = node_sets(graph)
-    user_deg = np.array([graph.degree(n) for n in users])
-    item_deg = np.array([graph.degree(n) for n in items])
-
-    fig, axes = plt.subplots(1, 2, figsize=(11, 4))
-    for ax, deg, color, label in [
-        (axes[0], user_deg, USER_COLOR, "Người dùng"),
-        (axes[1], item_deg, ITEM_COLOR, "Phim"),
-    ]:
-        ax.hist(deg, bins=50, color=color, edgecolor="white")
-        ax.set_title(f"Histogram bậc – {label}")
-        ax.set_xlabel("Bậc (số lượt đánh giá)")
-        ax.set_ylabel("Số nút")
-    save(fig, "degree_histogram.png")
-
-    fits = {}
-    fig, ax = plt.subplots(figsize=(6.5, 4.5))
-    for deg, color, label, key in [
-        (user_deg, USER_COLOR, "Người dùng", "users"),
-        (item_deg, ITEM_COLOR, "Phim", "items"),
-    ]:
-        fit = fit_power_law(deg)
-        fits[key] = fit
-        x, ccdf = ccdf_points(deg)
-        ax.loglog(x, ccdf, "o", ms=3, color=color, alpha=0.7, label=f"{label} (dữ liệu)")
-        # Đường lũy thừa P(X ≥ x) = c · x^(1-α) cho phần đuôi x ≥ x_min.
-        tail = x[x >= fit["xmin"]]
-        scale = (deg >= fit["xmin"]).mean()
-        ax.loglog(tail, scale * (tail / fit["xmin"]) ** (1 - fit["alpha"]), "--", color=color,
-                  label=f"{label}: α = {fit['alpha']:.2f}, x_min = {fit['xmin']}")
-    ax.set_xlabel("Bậc k (thang log)")
-    ax.set_ylabel("P(bậc ≥ k) (thang log)")
-    ax.set_title("Phân bố bậc bù tích luỹ (CCDF) trên log-log")
-    ax.legend(fontsize=8)
-    save(fig, "degree_ccdf_loglog.png")
-
-    return {"users": describe(user_deg), "items": describe(item_deg), "power_law": fits}
-
-
 def ccdf_points(degrees):
-    values = np.sort(np.unique(degrees))
-    ccdf = np.array([(degrees >= v).mean() for v in values])
+    degrees = np.sort(np.asarray(degrees))
+    values = np.unique(degrees)
+    ccdf = (len(degrees) - np.searchsorted(degrees, values, side="left")) / len(degrees)
     return values, ccdf
 
 
@@ -86,194 +94,279 @@ def fit_power_law(degrees):
     chọn x_min sao cho khoảng cách KS giữa dữ liệu đuôi và mô hình nhỏ nhất.
     Kèm R² của đường thẳng khớp CCDF trên log-log ở phần đuôi để tham khảo.
     """
-    degrees = np.asarray(degrees, dtype=float)
+    degrees = np.sort(np.asarray(degrees, dtype=float))
+    degrees = degrees[degrees > 0]
     best = None
     for xmin in np.unique(degrees)[:-5]:
         tail = degrees[degrees >= xmin]
         if len(tail) < 50:
             break
         alpha = 1 + len(tail) / np.sum(np.log(tail / (xmin - 0.5)))
-        values = np.sort(np.unique(tail))
-        empirical = np.array([(tail >= v).mean() for v in values])
-        model = (values / xmin) ** (1 - alpha)
-        ks = np.max(np.abs(empirical - model))
+        values, empirical = ccdf_points(tail)
+        ks = np.max(np.abs(empirical - (values / xmin) ** (1 - alpha)))
         if best is None or ks < best["ks"]:
             best = {"xmin": int(xmin), "alpha": float(alpha), "ks": float(ks), "tail_size": int(len(tail))}
+    if best is None:
+        return None
 
     tail = degrees[degrees >= best["xmin"]]
     x, ccdf = ccdf_points(tail)
-    slope, intercept = np.polyfit(np.log(x), np.log(ccdf), 1)
-    predicted = slope * np.log(x) + intercept
-    residual = np.sum((np.log(ccdf) - predicted) ** 2)
-    total = np.sum((np.log(ccdf) - np.log(ccdf).mean()) ** 2)
+    slope, intercept = np.polyfit(np.log(x), np.log(ccdf[x > 0]), 1)
+    log_ccdf = np.log(ccdf)
+    residual = np.sum((log_ccdf - (slope * np.log(x) + intercept)) ** 2)
+    total = np.sum((log_ccdf - log_ccdf.mean()) ** 2)
     best["loglog_r2"] = float(1 - residual / total)
     best["tail_fraction"] = float(len(tail) / len(degrees))
     return best
 
 
+def degree_arrays(layers):
+    ppi, ddi, dti = layers["ppi"], layers["ddi"], layers["dti"]
+    drugs_in_dti = [n for n, d in dti.nodes(data=True) if d["node_type"] == "drug"]
+    proteins_in_dti = [n for n, d in dti.nodes(data=True) if d["node_type"] == "protein"]
+    return {
+        "ppi": ("Protein trong mạng PPI", [d for _, d in ppi.degree()], PROTEIN_COLOR),
+        "ddi": ("Thuốc trong mạng thuốc – thuốc", [d for _, d in ddi.degree()], DRUG_COLOR),
+        "drug_targets": ("Số protein đích của mỗi thuốc", [dti.degree(n) for n in drugs_in_dti], DRUG_COLOR),
+        "target_drugs": ("Số thuốc nhắm vào mỗi protein đích", [dti.degree(n) for n in proteins_in_dti], PROTEIN_COLOR),
+    }
+
+
+def degree_analysis(layers):
+    series = degree_arrays(layers)
+
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7.5))
+    for ax, (label, deg, color) in zip(axes.ravel(), series.values()):
+        ax.hist(deg, bins=50, color=color, edgecolor="white")
+        ax.set_title(label, fontsize=10)
+        ax.set_xlabel("Bậc")
+        ax.set_ylabel("Số nút")
+    fig.tight_layout()
+    save(fig, "degree_histogram.png")
+
+    fits, summary = {}, {}
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7.5))
+    for ax, (key, (label, deg, color)) in zip(axes.ravel(), series.items()):
+        deg = np.asarray(deg)
+        fit = fit_power_law(deg)
+        fits[key], summary[key] = fit, describe(deg)
+        x, ccdf = ccdf_points(deg)
+        ax.loglog(x[x > 0], ccdf[x > 0], "o", ms=3, color=color, alpha=0.7, label="dữ liệu")
+        title = label
+        if fit:
+            tail = x[x >= fit["xmin"]]
+            scale = (deg >= fit["xmin"]).mean()
+            ax.loglog(tail, scale * (tail / fit["xmin"]) ** (1 - fit["alpha"]), "--", color="black",
+                      label=f"α = {fit['alpha']:.2f}, x_min = {fit['xmin']}")
+            ax.legend(fontsize=8)
+        ax.set_title(title, fontsize=10)
+        ax.set_xlabel("Bậc k (log)")
+        ax.set_ylabel("P(bậc ≥ k) (log)")
+    fig.tight_layout()
+    save(fig, "degree_ccdf_loglog.png")
+    return {"stats": summary, "power_law": fits}
+
+
+# ---------------------------------------------------------------- liên thông
+
+def component_analysis(layers):
+    out = {}
+    for key, graph in layers.items():
+        comps = sorted((len(c) for c in nx.connected_components(graph)), reverse=True)
+        out[key] = {
+            "nodes": graph.number_of_nodes(), "edges": graph.number_of_edges(),
+            "density": float(nx.density(graph)),
+            "components": len(comps), "largest": comps[0],
+            "largest_fraction": float(comps[0] / graph.number_of_nodes()),
+            "isolated_nodes": int(sum(1 for c in comps if c == 1)),
+        }
+    return out
+
+
 # ---------------------------------------------------------------- phân cụm
 
-def clustering_analysis(graph):
-    """Đồ thị hai phía không có tam giác nên hệ số phân cụm thường luôn bằng 0;
-    dùng hệ số phân cụm hai phía (Latapy và cộng sự, 2008) để đo mức chồng lấn láng giềng.
-    """
-    users, items = node_sets(graph)
+def clustering_sparse(graph, block=2000):
+    """Hệ số phân cụm địa phương bằng ma trận thưa: số tam giác của v = (A²∘A) cộng theo hàng / 2.
+    Nút bậc < 2 tính 0, giống networkx. Trả về (trung bình, transitivity)."""
+    nodes = sorted(graph.nodes)
+    a = nx.to_scipy_sparse_array(graph, nodelist=nodes, weight=None, format="csr", dtype=np.float64)
+    degree = np.asarray(a.sum(axis=1)).ravel()
+    triangles = np.zeros(len(nodes))
+    for start in range(0, len(nodes), block):
+        rows = a[start:start + block]
+        triangles[start:start + block] = np.asarray((rows @ a).multiply(rows).sum(axis=1)).ravel() / 2
+    pairs = degree * (degree - 1) / 2
+    local = np.divide(triangles, pairs, out=np.zeros_like(triangles), where=pairs > 0)
+    return float(local.mean()), float(triangles.sum() / pairs.sum())
+
+
+def clustering_analysis(layers):
+    ppi_avg, ppi_trans = clustering_sparse(layers["ppi"])
+    ddi_avg, ddi_trans = clustering_sparse(layers["ddi"])
+    dti = layers["dti"]
+    drugs = [n for n, d in dti.nodes(data=True) if d["node_type"] == "drug"]
+    proteins = [n for n, d in dti.nodes(data=True) if d["node_type"] == "protein"]
     return {
-        "standard_average": float(nx.average_clustering(graph)),
-        "bipartite_users": float(bipartite.average_clustering(graph, users)),
-        "bipartite_items": float(bipartite.average_clustering(graph, items)),
+        "ppi_average": ppi_avg, "ppi_transitivity": ppi_trans,
+        "ddi_average": ddi_avg, "ddi_transitivity": ddi_trans,
+        "dti_standard_average": float(nx.average_clustering(dti)),
+        "dti_bipartite_drugs": float(bipartite.average_clustering(dti, drugs)),
+        "dti_bipartite_proteins": float(bipartite.average_clustering(dti, proteins)),
     }
 
 
 # ---------------------------------------------------------------- độ trung tâm
 
-def centrality_analysis(graph, items_df, ratings):
-    users, items = node_sets(graph)
-    degree_c = bipartite.degree_centrality(graph, users)
-    # Betweenness chính xác cần duyệt từ mọi đỉnh; lấy mẫu K_BETWEENNESS đỉnh nguồn để xấp xỉ.
-    betweenness = nx.betweenness_centrality(graph, k=K_BETWEENNESS, seed=SEED, normalized=True)
+def centrality_analysis(layers):
+    ppi, ddi, dti, combined = layers["ppi"], layers["ddi"], layers["dti"], layers["combined"]
 
-    mean_rating = ratings.groupby("item_id")["rating"].mean()
-    titles = items_df.set_index("item_id")["title"]
-    top_items = sorted(items, key=lambda n: graph.degree(n), reverse=True)[:TOP_N_CENTRALITY]
+    bet_ppi = nx.betweenness_centrality(ppi, k=K_BETWEENNESS, seed=SEED, normalized=True)
+    bet_ddi = nx.betweenness_centrality(ddi, normalized=True)  # 645 nút: tính chính xác
+    bet_all = nx.betweenness_centrality(combined, k=K_BETWEENNESS, seed=SEED, normalized=True)
+    deg_c_ppi = nx.degree_centrality(ppi)
+    deg_c_ddi = nx.degree_centrality(ddi)
+    close_ddi = nx.closeness_centrality(ddi)
+
+    def rank(graph, count):
+        return sorted(graph.nodes, key=lambda n: (-graph.degree(n), n))[:count]
+
     rows = []
-    for node in top_items:
-        item_id = int(node[1:])
+    for node in rank(ppi, TOP_N):
         rows.append({
-            "item_id": item_id,
-            "title": titles[item_id],
-            "degree": graph.degree(node),
-            "mean_rating": round(float(mean_rating[item_id]), 2),
-            "degree_centrality": round(degree_c[node], 4),
-            "betweenness": round(betweenness[node], 5),
-            "closeness": round(nx.closeness_centrality(graph, u=node), 4),
+            "protein": node.removeprefix("protein:"), "degree": ppi.degree(node),
+            "degree_centrality": round(deg_c_ppi[node], 4),
+            "betweenness": round(bet_ppi[node], 5),
+            "closeness": round(nx.closeness_centrality(ppi, u=node), 4),
+            "targeting_drugs": dti.degree(node) if node in dti else 0,
         })
-    top_table = pd.DataFrame(rows)
+    top_proteins = pd.DataFrame(rows)
 
-    # So sánh: closeness của các phim ít tương tác nhất để thấy chênh lệch.
-    low_items = sorted(items, key=lambda n: graph.degree(n))[:TOP_N_CENTRALITY]
-    low_closeness = [nx.closeness_centrality(graph, u=n) for n in low_items]
+    rows = []
+    for node in rank(ddi, TOP_N):
+        rows.append({
+            "drug": node.removeprefix("drug:"), "degree": ddi.degree(node),
+            "side_effect_types": int(ddi.degree(node, weight="weight")),
+            "degree_centrality": round(deg_c_ddi[node], 4),
+            "betweenness": round(bet_ddi[node], 5),
+            "closeness": round(close_ddi[node], 4),
+            "targets": dti.degree(node) if node in dti else 0,
+        })
+    top_drugs = pd.DataFrame(rows)
 
-    item_bet = np.array([betweenness[n] for n in items])
-    user_bet = np.array([betweenness[n] for n in users])
-    top_bet_share = np.sort(np.concatenate([item_bet, user_bet]))[::-1]
-    top_1pct = max(1, len(top_bet_share) // 100)
+    rows = []
+    for node in sorted(combined.nodes, key=lambda n: (-bet_all[n], n))[:TOP_N]:
+        kind = combined.nodes[node]["node_type"]
+        rows.append({
+            "node": node, "type": kind,
+            "degree": combined.degree(node), "betweenness": round(bet_all[node], 5),
+            "ppi_degree": ppi.degree(node) if kind == "protein" else 0,
+            "ddi_degree": ddi.degree(node) if kind == "drug" else 0,
+            "target_degree": dti.degree(node) if node in dti else 0,
+        })
+    top_bridges = pd.DataFrame(rows)
 
-    fig, ax = plt.subplots(figsize=(6.5, 4.5))
-    item_deg = np.array([graph.degree(n) for n in items])
-    positive = item_bet > 0  # thang log không vẽ được giá trị 0
-    ax.scatter(item_deg[positive], item_bet[positive], s=8, color=ITEM_COLOR, alpha=0.6)
-    ax.set_xscale("log")
-    ax.set_yscale("log")
-    ax.set_xlabel("Bậc của phim (thang log)")
-    ax.set_ylabel("Betweenness xấp xỉ")
-    ax.set_title("Bậc và betweenness của phim")
-    save(fig, "item_degree_vs_betweenness.png")
+    fig, axes = plt.subplots(1, 2, figsize=(11, 4.5))
+    for ax, graph, bet, color, title in [
+        (axes[0], ppi, bet_ppi, PROTEIN_COLOR, f"Mạng PPI (betweenness xấp xỉ, k = {K_BETWEENNESS})"),
+        (axes[1], ddi, bet_ddi, DRUG_COLOR, "Mạng thuốc – thuốc (betweenness chính xác)"),
+    ]:
+        nodes = sorted(graph.nodes)
+        deg = np.array([graph.degree(n) for n in nodes])
+        b = np.array([bet[n] for n in nodes])
+        positive = (b > 0) & (deg > 0)
+        ax.scatter(deg[positive], b[positive], s=6, color=color, alpha=0.5)
+        ax.set_xscale("log")
+        ax.set_yscale("log")
+        ax.set_xlabel("Bậc (log)")
+        ax.set_ylabel("Betweenness (log)")
+        ax.set_title(title, fontsize=10)
+    fig.tight_layout()
+    save(fig, "degree_vs_betweenness.png")
+
+    def spearman(graph, bet):
+        nodes = sorted(graph.nodes)
+        return float(pd.Series([graph.degree(n) for n in nodes]).corr(
+            pd.Series([bet[n] for n in nodes]), method="spearman"))
+
+    def top_share(bet):
+        values = np.sort(np.array(list(bet.values())))[::-1]
+        return float(values[:max(1, len(values) // 100)].sum() / values.sum())
 
     return {
-        "top_items": top_table,
-        "low_degree_items_mean_closeness": float(np.mean(low_closeness)),
         "betweenness_k": K_BETWEENNESS,
-        "items_zero_betweenness": int((~positive).sum()),
-        "betweenness_mean_users": float(user_bet.mean()),
-        "betweenness_mean_items": float(item_bet.mean()),
-        "betweenness_share_top_1pct": float(top_bet_share[:top_1pct].sum() / top_bet_share.sum()),
-        "spearman_item_degree_betweenness": float(
-            pd.Series(item_deg).corr(pd.Series(item_bet), method="spearman")
-        ),
+        "spearman_ppi": spearman(ppi, bet_ppi),
+        "spearman_ddi": spearman(ddi, bet_ddi),
+        "top_1pct_share_ppi": top_share(bet_ppi),
+        "top_1pct_share_ddi": top_share(bet_ddi),
+        "top_proteins": top_proteins, "top_drugs": top_drugs, "top_bridges": top_bridges,
     }
 
 
-# ---------------------------------------------------------------- thời gian
+# ---------------------------------------------------------------- đồ thị con nhiều quan hệ
 
-def temporal_analysis(ratings, split_parts):
-    times = pd.to_datetime(ratings["timestamp"], unit="s")
-    weekly = times.dt.to_period("W").value_counts().sort_index()
-    weekly.index = weekly.index.to_timestamp()
+def draw_multirelational_subgraph(tables, layers, n_drugs=6, targets_per_drug=2):
+    """Vẽ đồ thị con: vài thuốc có nhiều đích nhất; cạnh thuốc – thuốc tô màu theo loại tác dụng phụ
+    (các loại phổ biến nhất), cạnh thuốc → protein màu xám, cạnh protein – protein nét đứt."""
+    ppi, dti = layers["ppi"], layers["dti"]
+    poly, relations = tables["poly"], tables["relations"]
+    top = relations[relations["kind"] == "drug-drug"].sort_values(
+        ["edges", "relation"], ascending=[False, True]).head(TOP_RELATIONS)
+    top_ids = [r.removeprefix("se:") for r in top["relation"]]
+    top_names = dict(zip(top_ids, top["name"]))
 
-    first_seen_users = ratings.groupby("user_id")["timestamp"].min()
-    new_users_weekly = pd.to_datetime(first_seen_users, unit="s").dt.to_period("W").value_counts().sort_index()
-    new_users_weekly.index = new_users_weekly.index.to_timestamp()
+    target_drugs = sorted((n for n, d in dti.nodes(data=True) if d["node_type"] == "drug"),
+                          key=lambda n: (-dti.degree(n), n))
+    chosen = target_drugs[:n_drugs]
+    chosen_ids = {n.removeprefix("drug:") for n in chosen}
+    proteins = []
+    for drug in chosen:
+        ranked = sorted(dti.neighbors(drug), key=lambda p: (-ppi.degree(p) if p in ppi else 0, p))
+        proteins += [p for p in ranked[:targets_per_drug] if p not in proteins]
 
-    fig, axes = plt.subplots(2, 1, figsize=(10, 6.5), sharex=True)
-    axes[0].bar(weekly.index, weekly.values, width=6, color=USER_COLOR)
-    axes[0].set_ylabel("Số tương tác / tuần")
-    axes[0].set_title("Số lượt đánh giá theo tuần")
-    axes[1].bar(new_users_weekly.index, new_users_weekly.values, width=6, color=ITEM_COLOR)
-    axes[1].set_ylabel("Người dùng mới / tuần")
-    axes[1].set_title("Số người dùng có tương tác đầu tiên trong tuần")
-    for name, height, align in (("val", 0.97, "right"), ("test", 0.97, "left")):
-        start = pd.to_datetime(split_parts[name]["timestamp"].min(), unit="s")
-        for ax in axes:
-            ax.axvline(start, color="#555555", ls="--", lw=1)
-        axes[0].text(start, weekly.max() * height, f" {name} " if align == "left" else f"{name} ",
-                     ha=align, va="top", fontsize=8)
-    fig.autofmt_xdate()
-    save(fig, "interactions_over_time.png")
+    edges = poly[poly["drug_1"].isin(chosen_ids) & poly["drug_2"].isin(chosen_ids)
+                 & poly["se_id"].isin(top_ids)]
 
-    # Khoảng thời gian hoạt động của mỗi người dùng (từ lần đầu đến lần cuối), tính bằng giờ.
-    span_hours = ratings.groupby("user_id")["timestamp"].agg(lambda t: t.max() - t.min()) / 3600
+    graph = nx.Graph()
+    graph.add_nodes_from(chosen)
+    graph.add_nodes_from(proteins)
+    for d in chosen:
+        for p in dti.neighbors(d):
+            if p in proteins:
+                graph.add_edge(d, p)
+    for a, b in ppi.subgraph(proteins).edges:
+        graph.add_edge(a, b)
+    pos = nx.spring_layout(graph, seed=SEED, k=1.6 / np.sqrt(graph.number_of_nodes()), iterations=300)
 
-    fig, ax = plt.subplots(figsize=(6.5, 4))
-    bins = np.logspace(np.log10(1 / 60), np.log10(span_hours.max() + 1), 40)
-    ax.hist(span_hours.clip(lower=1 / 60), bins=bins, color=USER_COLOR, edgecolor="white")
-    ax.set_xscale("log")
-    for hours, label in ((1, "1 giờ"), (24, "1 ngày"), (24 * 30, "30 ngày")):
-        ax.axvline(hours, color="#555555", ls=":", lw=1)
-        ax.text(hours, ax.get_ylim()[1] * 0.95, f" {label}", fontsize=8, va="top")
-    ax.set_xlabel("Số giờ từ lượt đánh giá đầu đến lượt cuối (thang log)")
-    ax.set_ylabel("Số người dùng")
-    ax.set_title("Khoảng thời gian hoạt động của người dùng")
-    save(fig, "user_activity_span.png")
-
-    return {
-        "weeks": len(weekly),
-        "peak_week": str(weekly.idxmax().date()),
-        "peak_week_interactions": int(weekly.max()),
-        "median_weekly_interactions": float(weekly.median()),
-        "users_span_under_1_hour_pct": float((span_hours < 1).mean() * 100),
-        "users_span_under_1_day_pct": float((span_hours < 24).mean() * 100),
-        "users_span_over_30_days_pct": float((span_hours > 24 * 30).mean() * 100),
-        "median_user_span_hours": float(span_hours.median()),
-    }
-
-
-def rating_distribution(ratings):
-    counts = ratings["rating"].value_counts().sort_index()
-    fig, ax = plt.subplots(figsize=(5.5, 3.5))
-    ax.bar(counts.index, counts.values, color=USER_COLOR)
-    ax.set_xlabel("Rating (trọng số cạnh)")
-    ax.set_ylabel("Số cạnh")
-    ax.set_title("Phân bố trọng số cạnh")
-    save(fig, "rating_distribution.png")
-
-
-def draw_sample_subgraph(graph, ratings, n_users=6, n_items=8):
-    """Vẽ một đồ thị con nhỏ để minh hoạ cách mô hình hoá: nút, cạnh, trọng số."""
-    top_items = ratings["item_id"].value_counts().index[:n_items]
-    rng = np.random.default_rng(SEED)
-    candidates = ratings[ratings["item_id"].isin(top_items)]["user_id"].unique()
-    users = sorted(rng.choice(candidates, size=n_users, replace=False))
-    user_nodes = [user_node(u) for u in users]
-    item_nodes = [item_node(i) for i in top_items]
-    # Dựng đồ thị con theo thứ tự cố định để hình giống nhau giữa các lần chạy.
-    sub = nx.Graph()
-    sub.add_nodes_from(user_nodes + item_nodes)
-    sub.add_edges_from((u, i, graph.edges[u, i]) for u in user_nodes for i in item_nodes if graph.has_edge(u, i))
-
-    pos = {n: (0, -i) for i, n in enumerate(user_nodes)}
-    pos.update({n: (1, -i * (n_users - 1) / (n_items - 1)) for i, n in enumerate(item_nodes)})
-    weights = [sub.edges[e]["weight"] for e in sub.edges]
-
-    fig, ax = plt.subplots(figsize=(8, 5))
-    nx.draw_networkx_edges(sub, pos, ax=ax, width=[0.6 * w for w in weights], edge_color="#999999")
-    nx.draw_networkx_nodes(sub, pos, nodelist=user_nodes, node_color=USER_COLOR, node_size=260, ax=ax)
-    nx.draw_networkx_nodes(sub, pos, nodelist=item_nodes, node_color=ITEM_COLOR, node_size=260, ax=ax)
-    for n in user_nodes:
-        ax.text(pos[n][0] - 0.05, pos[n][1], n, ha="right", va="center", fontsize=8)
-    for n in item_nodes:
-        ax.text(pos[n][0] + 0.05, pos[n][1], graph.nodes[n]["title"][:30], ha="left", va="center", fontsize=8)
-    ax.set_xlim(-0.4, 1.9)
-    ax.set_title("Đồ thị con minh hoạ: người dùng (xanh) – phim (cam), độ dày cạnh = rating")
+    fig, ax = plt.subplots(figsize=(9.5, 8))
+    for a, b in ppi.subgraph(proteins).edges:
+        ax.plot(*zip(pos[a], pos[b]), ls=":", color="#7f9fc4", lw=1.2, zorder=1)
+    for d in chosen:
+        for p in dti.neighbors(d):
+            if p in proteins:
+                ax.add_patch(FancyArrowPatch(pos[d], pos[p], arrowstyle="-|>", mutation_scale=10,
+                                             color="#999999", lw=1, shrinkA=9, shrinkB=9, zorder=2))
+    rads = np.linspace(-0.35, 0.35, len(top_ids))
+    for rad, color, se_id in zip(rads, RELATION_COLORS, top_ids):
+        for row in edges[edges["se_id"] == se_id].itertuples(index=False):
+            ax.add_patch(FancyArrowPatch(pos[drug_node(row.drug_1)], pos[drug_node(row.drug_2)],
+                                         arrowstyle="-", connectionstyle=f"arc3,rad={rad}",
+                                         color=color, lw=1.4, alpha=0.85, zorder=3))
+    nx.draw_networkx_nodes(graph, pos, nodelist=chosen, node_color=DRUG_COLOR, node_size=520,
+                           node_shape="s", ax=ax)
+    nx.draw_networkx_nodes(graph, pos, nodelist=proteins, node_color=PROTEIN_COLOR, node_size=380, ax=ax)
+    labels = {n: n.split(":")[1][-6:] if n.startswith("drug") else n.split(":")[1] for n in graph.nodes}
+    nx.draw_networkx_labels(graph, pos, labels, font_size=6, ax=ax)
+    handles = [plt.Line2D([], [], color=c, lw=2, label=top_names[i])
+               for c, i in zip(RELATION_COLORS, top_ids)]
+    handles += [plt.Line2D([], [], color="#999999", lw=1, label="thuốc → protein đích"),
+                plt.Line2D([], [], color="#7f9fc4", lw=1.2, ls=":", label="protein – protein"),
+                plt.Line2D([], [], marker="s", color="w", markerfacecolor=DRUG_COLOR, ms=10, label="thuốc"),
+                plt.Line2D([], [], marker="o", color="w", markerfacecolor=PROTEIN_COLOR, ms=9, label="protein")]
+    ax.legend(handles=handles, loc="upper left", bbox_to_anchor=(1.0, 1.0), fontsize=8,
+              title="Loại quan hệ (cạnh thuốc – thuốc)")
+    ax.set_title(f"Đồ thị con: {len(chosen)} thuốc có nhiều đích nhất, {len(proteins)} protein đích")
     ax.axis("off")
-    save(fig, "bipartite_sample.png")
+    save(fig, "multirelational_subgraph.png")
+    return {"drugs": len(chosen), "proteins": len(proteins), "drug_drug_edges": int(len(edges)),
+            "ppi_edges": int(ppi.subgraph(proteins).number_of_edges()),
+            "relations_shown": [top_names[i] for i in top_ids]}
