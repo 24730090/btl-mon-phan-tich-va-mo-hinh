@@ -30,3 +30,9 @@ TOP_N = 10
 TOP_RELATIONS = 5
 
 SEED = 42
+
+# --- Mô hình (src/train.py)
+MODEL_REPORTS_DIR = REPORTS_DIR / "model"
+CHECKPOINT_DIR = DATA_DIR / "checkpoints"     # nằm trong data/, không đưa lên repo
+TOP_SIDE_EFFECTS = 50      # số loại tác dụng phụ phổ biến nhất đưa vào mô hình (đủ 963 loại: ~27 s mỗi epoch)
+EPOCHS = 100

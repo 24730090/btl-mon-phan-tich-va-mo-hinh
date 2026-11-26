@@ -3,3 +3,5 @@ numpy>=1.24
 scipy>=1.10
 networkx>=3.0
 matplotlib>=3.7
+torch>=2.15
+torch-geometric>=2.8
