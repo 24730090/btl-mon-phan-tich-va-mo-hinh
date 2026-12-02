@@ -142,7 +142,22 @@ Làm nhiễu **tập train** (cả đồ thị truyền tin lẫn cạnh cần d
 
 ![t-SNE VGAE](reports/figures/model_tsne_vgae.png)
 
-t-SNE (cài đặt riêng ở `src/tsne.py`) trên 645 thuốc và 2,000 protein lấy ngẫu nhiên. Thuốc và protein tách thành hai vùng riêng. **Dữ liệu Decagon không có nhãn chức năng của protein** (chỉ có mã gene), nên ô bên phải tô protein theo cộng đồng Louvain của mạng PPI (chỉ cạnh train), là nhóm theo cấu trúc chứ không phải chức năng sinh học. Định lượng bằng tất cả protein: trong 10 láng giềng gần nhất của một protein trong Z có 0.515 (GAE) và 0.490 (VGAE) cùng cộng đồng PPI với nó, trong khi mức ngẫu nhiên là 0.117 (25 cộng đồng). Vậy protein gần nhau trong mạng PPI cũng đứng gần nhau trong Z; việc gần nhau về chức năng suy ra gián tiếp (protein tương tác thường chung chức năng), chưa kiểm bằng nhãn chức năng.
+t-SNE (cài đặt riêng ở `src/tsne.py`) trên 645 thuốc và 2,000 protein lấy ngẫu nhiên. Thuốc và protein tách thành hai vùng riêng. **Dữ liệu Decagon không có nhãn chức năng của protein** (chỉ có mã gene), nên ô bên phải tô protein theo cộng đồng Louvain của mạng PPI (chỉ cạnh train), là nhóm theo cấu trúc chứ không phải chức năng sinh học. Định lượng bằng tất cả protein: trong 10 láng giềng gần nhất của một protein trong Z có 0.515 (GAE) và 0.490 (VGAE) cùng cộng đồng PPI với nó, trong khi mức ngẫu nhiên là 0.117 (25 cộng đồng). Vậy protein gần nhau trong mạng PPI cũng đứng gần nhau trong Z; đối chiếu với chức năng thật ở đoạn dưới.
+
+**Đối chiếu với chức năng protein (Gene Ontology).** Dữ liệu Decagon không có nhãn chức năng, nên `python -m src.function_check` lấy chú thích GO quá trình sinh học cho protein người từ GO Consortium (`goa_human.gaf`, tạo ngày 2026-05-21) và ghép với mã gene Entrez qua bảng gene NCBI (`Homo_sapiens.gene_info`); hai tệp tự tải vào `data/raw/go/`. Bỏ chú thích suy từ tương tác vật lý (bằng chứng IPI), ND và qualifier NOT; chỉ giữ thuật ngữ có 5 – 500 protein trong đồ thị (4,591 thuật ngữ); 15,417 trên 19,089 protein có nhãn. Với mỗi protein có nhãn, lấy 10 láng giềng gần nhất trong Z và đo tỉ lệ cặp có chung ít nhất một thuật ngữ (kết quả ở [`reports/model/go_check.md`](reports/model/go_check.md)):
+
+| Cặp so sánh | Chung ≥ 1 thuật ngữ GO | Jaccard trung bình |
+|---|---|---|
+| cặp protein ngẫu nhiên | 0.0263 | 0.0026 |
+| cặp láng giềng PPI (cạnh train) | 0.2750 | 0.0419 |
+| láng giềng gần nhất trong Z, DistMult | 0.2670 | 0.0804 |
+| láng giềng gần nhất trong Z, GCN | 0.2357 | 0.0662 |
+| láng giềng gần nhất trong Z, R-GCN GAE | 0.2223 | 0.0628 |
+| láng giềng gần nhất trong Z, R-GCN VGAE | 0.2073 | 0.0576 |
+
+![Đối chiếu GO](reports/figures/model_go_knn.png)
+
+Protein đứng gần nhau trong Z có chung chức năng nhiều hơn ngẫu nhiên khoảng 8 lần (GAE 22.2% so với 2.6%), nhưng chưa vượt cặp láng giềng PPI trực tiếp (27.5%), và R-GCN không hơn DistMult ở phép đo này.
 
 ### Ví dụ diễn giải: vì sao cặp (thuốc A, protein B) có điểm cao
 
@@ -171,7 +186,7 @@ Cả 8 cạnh đều làm điểm tụt, tức đều kéo điểm lên. Cạnh 
 - R-GCN không thắng baseline DistMult và GCN ở cấu hình này; chưa thử đặc trưng nút (dữ liệu không có) hay bộ giải mã tensor của Decagon.
 - Cạnh giả cho validation và test lấy ngẫu nhiên (một cạnh giả cho mỗi cạnh thật), dễ hơn lấy cạnh giả khó; AUROC phản ánh bài toán dễ hơn thực tế.
 - Thí nghiệm nhiễu chỉ có 2 seed và 60 epoch; mọi kết quả chính một seed (42).
-- Không có nhãn chức năng protein nên t-SNE dùng cộng đồng PPI thay; diễn giải chỉ một cặp ví dụ.
+- Dữ liệu không có nhãn chức năng; đối chiếu chức năng dùng nhãn GO ghép từ nguồn ngoài (15,417 trên 19,089 protein) và chưa vượt mức của cặp láng giềng PPI trực tiếp; diễn giải chỉ một cặp ví dụ, là độ nhạy khi bỏ từng cạnh riêng lẻ.
 
 ## Demo
 
@@ -189,6 +204,22 @@ Thời gian đo trên máy phát triển (CPU), vài lần chạy: khởi độn
 
 Ví dụ diễn giải được tính lại ngày 02/12/2026 sau khi sửa `--explain-only` dựng mô hình đúng cấu hình nối tắt như lúc huấn luyện; logit GAE của cặp diễn giải trong demo (1.18) khớp mục «Ví dụ diễn giải».
 
+### Chạy trên máy sạch
+
+Repo không chứa `data/` (dữ liệu đã xử lý khoảng 22 MB, 4 checkpoint khoảng 21 MB). Bản đóng gói nằm ở GitHub Release:
+
+- Trang: https://github.com/24730090/btl-mon-phan-tich-va-mo-hinh/releases/tag/demo-data-v1
+- File: `demo-data-v1.zip`, 42,099,875 byte (khoảng 40 MiB)
+- sha256: `fb1a6c47f76da2c13e924693f201e85e20280f92959c4384ff1a6d1159c5539d`
+
+```
+pip install -r requirements.txt
+python -m demo.fetch_assets        # tải zip, kiểm sha256, giải nén vào data/ (thêm --force để ghi đè)
+python -m demo.app                 # hoặc python -m demo.cli
+```
+
+Cách thay thế là tự tạo lại: `python -m src.pipeline` (khoảng 6 phút) rồi `python -m src.train` (khoảng 1 giờ trên CPU); checkpoint tự huấn luyện có thể lệch chút so với bản đóng gói.
+
 ## Cấu trúc và cách chạy
 
 ```
@@ -204,9 +235,11 @@ src/train.py        huấn luyện, so sánh mô hình, thí nghiệm nhiễu, g
 src/report.py       bảng, hình (ROC, t-SNE, nhiễu, diễn giải), reports/model/summary.{md,json}
 src/tsne.py         t-SNE chính xác bằng torch
 src/explain.py      ví dụ diễn giải (bỏ từng cạnh láng giềng)
+src/function_check.py  đối chiếu Z với chức năng protein (Gene Ontology)
 demo/core.py        nạp 4 checkpoint, tính điểm, top-k, diễn giải (demo)
 demo/app.py         máy chủ web nhỏ (http.server) + demo/page.html
 demo/cli.py         chạy các ví dụ ở dạng chữ
+demo/fetch_assets.py tải dữ liệu và checkpoint cho demo từ GitHub Release
 ```
 
 ```
