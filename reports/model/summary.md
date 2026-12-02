@@ -66,15 +66,15 @@ Chi tiết ppi và thuốc–đích:
 
 ## Ví dụ diễn giải
 
-Mô hình GAE: cặp drug:CID000004140 – protein:221391 quan hệ drug_target, logit 1.38 (xác suất 0.799). Thuốc có 123 đích trong tập train, protein có 23 láng giềng PPI, trong đó 7 là đích khác của thuốc. 237 cạnh nối với hai nút được bỏ thử từng cái; 8 cạnh làm điểm tụt nhiều nhất:
+Mô hình GAE: cặp drug:CID000004140 – protein:9283 quan hệ drug_target, logit 1.18 (xác suất 0.765). Thuốc có 123 đích trong tập train, protein có 2 láng giềng PPI, trong đó 0 là đích khác của thuốc. 218 cạnh nối với hai nút được bỏ thử từng cái; 8 cạnh làm điểm tụt nhiều nhất:
 
 | Gắn với | Láng giềng | Quan hệ | Logit tụt | Ghi chú |
 |---|---|---|---|---|
-| thuốc A | drug:CID000060147 | diarrhea | 0.386 |  |
-| thuốc A | drug:CID004183806 | Difficulty breathing | 0.181 |  |
-| thuốc A | drug:CID000002474 | heart rate increased | 0.137 |  |
-| thuốc A | drug:CID004183806 | Pain | 0.106 |  |
-| thuốc A | drug:CID004183806 | body temperature increased | 0.088 |  |
-| thuốc A | drug:CID000010631 | Head ache | 0.073 |  |
-| protein B | protein:54331 | protein-protein interaction | 0.070 | láng giềng PPI của protein B |
-| protein B | protein:2790 | protein-protein interaction | 0.067 | láng giềng PPI của protein B |
+| protein B | protein:5547 | protein-protein interaction | 0.431 | láng giềng PPI của protein B |
+| thuốc A | drug:CID000005771 | heart attack | 0.259 |  |
+| thuốc A | drug:CID000002474 | chest pain | 0.129 |  |
+| thuốc A | drug:CID000060147 | diarrhea | 0.115 |  |
+| thuốc A | drug:CID000002474 | thrombocytopenia | 0.082 |  |
+| thuốc A | drug:CID000003016 | nausea | 0.071 |  |
+| thuốc A | drug:CID000005234 | body temperature increased | 0.063 |  |
+| thuốc A | drug:CID000003016 | heart rate increased | 0.059 |  |

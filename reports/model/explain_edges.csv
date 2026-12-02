@@ -1,238 +1,219 @@
 attached_to,neighbor,relation,relation_name,logit_drop,note
-A,drug:CID000060147,se:C0011991,diarrhea,0.386410117149353,
-A,drug:CID004183806,se:C0013404,Difficulty breathing,0.180853009223938,
-A,drug:CID000002474,se:C0039231,heart rate increased,0.13745582103729248,
-A,drug:CID004183806,se:C0030193,Pain,0.10641849040985107,
-A,drug:CID004183806,se:C0015967,body temperature increased,0.08841753005981445,
-A,drug:CID000010631,se:C0018681,Head ache,0.07268166542053223,
-B,protein:54331,ppi,protein-protein interaction,0.06978487968444824,láng giềng PPI của protein B
-B,protein:2790,ppi,protein-protein interaction,0.06689810752868652,láng giềng PPI của protein B
-B,protein:94235,ppi,protein-protein interaction,0.06608235836029053,láng giềng PPI của protein B
-A,drug:CID000005234,se:C0032227,Pleural Effusion,0.06295788288116455,
-A,drug:CID000003016,se:C0027497,nausea,0.06103050708770752,
-B,protein:2791,ppi,protein-protein interaction,0.060320258140563965,láng giềng PPI của protein B
-A,drug:CID000003016,se:C0013144,drowsiness,0.05983853340148926,
-A,drug:CID000005234,se:C0013604,edema,0.05870461463928223,
-B,protein:2787,ppi,protein-protein interaction,0.05669510364532471,láng giềng PPI của protein B
-B,protein:2793,ppi,protein-protein interaction,0.04868149757385254,láng giềng PPI của protein B
-A,drug:CID000002617,se:C0040034,thrombocytopenia,0.038658857345581055,
-B,protein:2784,ppi,protein-protein interaction,0.038648128509521484,láng giềng PPI của protein B
-B,protein:2792,ppi,protein-protein interaction,0.03553569316864014,láng giềng PPI của protein B
-B,protein:2782,ppi,protein-protein interaction,0.02893507480621338,láng giềng PPI của protein B
-A,drug:CID000003016,se:C0000737,abdominal pain,0.026326894760131836,
-A,drug:CID000003661,se:C0042963,emesis,0.021716594696044922,
-B,drug:CID000004748,drug_target,drug target,0.020451068878173828,thuốc này nhắm vào protein B
-B,protein:55970,ppi,protein-protein interaction,0.01986706256866455,láng giềng PPI của protein B
-A,drug:CID000005771,se:C0027051,heart attack,0.018681049346923828,
-B,drug:CID000004011,drug_target,drug target,0.01853311061859131,thuốc này nhắm vào protein B
-B,protein:59345,ppi,protein-protein interaction,0.01808476448059082,láng giềng PPI của protein B
-A,drug:CID000002474,se:C0008031,chest pain,0.016750097274780273,
-B,drug:CID000002215,drug_target,drug target,0.016379237174987793,thuốc này nhắm vào protein B
-A,drug:CID000005234,se:C0015967,body temperature increased,0.015182137489318848,
-A,drug:CID000005771,se:C0008031,chest pain,0.014197826385498047,
-B,drug:CID000004736,drug_target,drug target,0.013235330581665039,thuốc này nhắm vào protein B
-A,drug:CID000002474,se:C0040034,thrombocytopenia,0.013124704360961914,
-B,drug:CID000003964,drug_target,drug target,0.00886082649230957,thuốc này nhắm vào protein B
-B,drug:CID000003168,drug_target,drug target,0.008377552032470703,thuốc này nhắm vào protein B
-B,drug:CID000003827,drug_target,drug target,0.008010029792785645,thuốc này nhắm vào protein B
-B,drug:CID000002995,drug_target,drug target,0.00786280632019043,thuốc này nhắm vào protein B
-A,drug:CID000004946,se:C0000737,abdominal pain,0.007231712341308594,
-B,drug:CID000027991,drug_target,drug target,0.006812334060668945,thuốc này nhắm vào protein B
-B,drug:CID000003066,drug_target,drug target,0.005887031555175781,thuốc này nhắm vào protein B
-B,drug:CID000002818,drug_target,drug target,0.003909468650817871,thuốc này nhắm vào protein B
-B,drug:CID000005487,drug_target,drug target,0.003738880157470703,thuốc này nhắm vào protein B
-A,protein:6752,drug_target,drug target,0.0036362409591674805,đích của thuốc A
-B,drug:CID000003410,drug_target,drug target,0.0035452842712402344,thuốc này nhắm vào protein B
-B,drug:CID000005073,drug_target,drug target,0.0033359527587890625,thuốc này nhắm vào protein B
-A,protein:23566,drug_target,drug target,0.003006458282470703,đích của thuốc A
-A,protein:4886,drug_target,drug target,0.0029878616333007812,đích của thuốc A
-B,drug:CID000002160,drug_target,drug target,0.0027326345443725586,thuốc này nhắm vào protein B
-A,protein:5021,drug_target,drug target,0.0025720596313476562,đích của thuốc A
-A,protein:134,drug_target,drug target,0.0024591684341430664,đích của thuốc A
-A,protein:8811,drug_target,drug target,0.002400636672973633,đích của thuốc A
-A,protein:11250,drug_target,drug target,0.0023926496505737305,đích của thuốc A
-A,protein:4986,drug_target,drug target,0.002207636833190918,đích của thuốc A
-A,protein:152,drug_target,drug target,0.0021561384201049805,đích của thuốc A
-A,protein:3062,drug_target,drug target,0.002129793167114258,đích của thuốc A
-B,drug:CID000004449,drug_target,drug target,0.002080082893371582,thuốc này nhắm vào protein B
-A,protein:4159,drug_target,drug target,0.002014756202697754,đích của thuốc A
-A,protein:9170,drug_target,drug target,0.0020017623901367188,đích của thuốc A
-A,protein:729230,drug_target,drug target,0.001993417739868164,đích của thuốc A
-A,protein:2587,drug_target,drug target,0.0019074678421020508,đích của thuốc A
-A,protein:5731,drug_target,drug target,0.0019063949584960938,đích của thuốc A
-A,protein:6751,drug_target,drug target,0.0018393993377685547,đích của thuốc A
-A,protein:4161,drug_target,drug target,0.0018297433853149414,đích của thuốc A
-A,protein:2693,drug_target,drug target,0.0018074512481689453,đích của thuốc A
-A,protein:1233,drug_target,drug target,0.0017737150192260742,đích của thuốc A
-A,protein:611,drug_target,drug target,0.0017327070236206055,đích của thuốc A; láng giềng PPI của protein B
-A,protein:2798,drug_target,drug target,0.001703500747680664,đích của thuốc A
-A,protein:186,drug_target,drug target,0.0016989707946777344,đích của thuốc A
-A,protein:3061,drug_target,drug target,0.0016907453536987305,đích của thuốc A
-A,protein:3351,drug_target,drug target,0.0016728639602661133,đích của thuốc A
-A,protein:5733,drug_target,drug target,0.0016062259674072266,đích của thuốc A
-A,protein:56923,drug_target,drug target,0.0015439987182617188,đích của thuốc A
-A,protein:3354,drug_target,drug target,0.0015168190002441406,đích của thuốc A
-A,protein:148,drug_target,drug target,0.0014518499374389648,đích của thuốc A
-A,protein:10316,drug_target,drug target,0.0014455318450927734,đích của thuốc A
-A,protein:10887,drug_target,drug target,0.001390695571899414,đích của thuốc A
-B,drug:CID000002801,drug_target,drug target,0.001321554183959961,thuốc này nhắm vào protein B
-A,protein:3352,drug_target,drug target,0.001317143440246582,đích của thuốc A
-A,protein:151,drug_target,drug target,0.0013027191162109375,đích của thuốc A
-B,drug:CID000005358,drug_target,drug target,0.0011632442474365234,thuốc này nhắm vào protein B
-A,protein:59340,drug_target,drug target,0.0011625289916992188,đích của thuốc A
-A,protein:10803,drug_target,drug target,0.0011578798294067383,đích của thuốc A
-A,protein:5729,drug_target,drug target,0.0011025667190551758,đích của thuốc A
-A,protein:623,drug_target,drug target,0.001071929931640625,đích của thuốc A
-A,protein:64106,drug_target,drug target,0.0010714530944824219,đích của thuốc A
-A,protein:8484,drug_target,drug target,0.0009926557540893555,đích của thuốc A
-A,protein:11245,drug_target,drug target,0.000962376594543457,đích của thuốc A; láng giềng PPI của protein B
-A,protein:319100,drug_target,drug target,0.0009614229202270508,đích của thuốc A
-A,protein:552,drug_target,drug target,0.0009448528289794922,đích của thuốc A
-A,protein:118442,drug_target,drug target,0.0008928775787353516,đích của thuốc A
-A,drug:CID000003661,se:C0027497,nausea,0.0008876323699951172,
-A,protein:1234,drug_target,drug target,0.000813603401184082,đích của thuốc A
-A,protein:57007,drug_target,drug target,0.0007520914077758789,đích của thuốc A
-A,protein:83551,drug_target,drug target,0.0007405281066894531,đích của thuốc A
-A,protein:10886,drug_target,drug target,0.0007240772247314453,đích của thuốc A
-A,protein:1902,drug_target,drug target,0.0006660223007202148,đích của thuốc A
-A,protein:10692,drug_target,drug target,0.0005939006805419922,đích của thuốc A; láng giềng PPI của protein B
-A,protein:285601,drug_target,drug target,0.0005546808242797852,đích của thuốc A
-A,protein:1232,drug_target,drug target,0.0005190372467041016,đích của thuốc A
-A,protein:6915,drug_target,drug target,0.0005029439926147461,đích của thuốc A
-A,protein:7201,drug_target,drug target,0.0005025863647460938,đích của thuốc A
-A,protein:146,drug_target,drug target,0.0004953145980834961,đích của thuốc A
-A,protein:3361,drug_target,drug target,0.00045502185821533203,đích của thuốc A
-A,protein:84634,drug_target,drug target,0.00040602684020996094,đích của thuốc A
-A,protein:5732,drug_target,drug target,0.0003955364227294922,đích của thuốc A
-A,protein:7852,drug_target,drug target,0.0003908872604370117,đích của thuốc A
-A,protein:4889,drug_target,drug target,0.0003561973571777344,đích của thuốc A
-B,drug:CID000002585,drug_target,drug target,0.0003261566162109375,thuốc này nhắm vào protein B
-A,protein:9038,drug_target,drug target,0.00028824806213378906,đích của thuốc A
-A,protein:2850,drug_target,drug target,0.0002599954605102539,đích của thuốc A
-A,protein:5995,drug_target,drug target,0.00025653839111328125,đích của thuốc A; láng giềng PPI của protein B
-A,protein:155,drug_target,drug target,0.00012755393981933594,đích của thuốc A
-A,protein:2832,drug_target,drug target,0.00012540817260742188,đích của thuốc A
-A,protein:185,drug_target,drug target,0.00010752677917480469,đích của thuốc A
-A,protein:4988,drug_target,drug target,8.046627044677734e-05,đích của thuốc A
-A,protein:680,drug_target,drug target,5.125999450683594e-05,đích của thuốc A
-A,protein:84109,drug_target,drug target,5.054473876953125e-05,đích của thuốc A
-B,drug:CID000004927,drug_target,drug target,-6.198883056640625e-05,thuốc này nhắm vào protein B
-A,protein:1813,drug_target,drug target,-6.246566772460938e-05,đích của thuốc A
-A,protein:1230,drug_target,drug target,-0.00012421607971191406,đích của thuốc A
-A,protein:136,drug_target,drug target,-0.0001399517059326172,đích của thuốc A
-A,protein:2862,drug_target,drug target,-0.00015294551849365234,đích của thuốc A
-A,protein:5737,drug_target,drug target,-0.0001577138900756836,đích của thuốc A
-A,protein:10888,drug_target,drug target,-0.0001989603042602539,đích của thuốc A
-B,drug:CID000005002,drug_target,drug target,-0.00020194053649902344,thuốc này nhắm vào protein B
-A,protein:3355,drug_target,drug target,-0.0002149343490600586,đích của thuốc A
-A,protein:1241,drug_target,drug target,-0.00021648406982421875,đích của thuốc A
-A,protein:56413,drug_target,drug target,-0.0002535581588745117,đích của thuốc A
-A,protein:134864,drug_target,drug target,-0.00026857852935791016,đích của thuốc A
-A,protein:886,drug_target,drug target,-0.00026869773864746094,đích của thuốc A
-A,protein:3356,drug_target,drug target,-0.0002989768981933594,đích của thuốc A
-B,drug:CID000002771,drug_target,drug target,-0.0003122091293334961,thuốc này nhắm vào protein B
-A,protein:339403,drug_target,drug target,-0.00032269954681396484,đích của thuốc A
-B,drug:CID000004828,drug_target,drug target,-0.00033211708068847656,thuốc này nhắm vào protein B
-A,protein:1816,drug_target,drug target,-0.0003439188003540039,đích của thuốc A
-A,protein:554,drug_target,drug target,-0.0003821849822998047,đích của thuốc A
-A,protein:23620,drug_target,drug target,-0.0004200935363769531,đích của thuốc A
-A,protein:4887,drug_target,drug target,-0.00044095516204833984,đích của thuốc A
-A,protein:139760,drug_target,drug target,-0.00046443939208984375,đích của thuốc A
-A,protein:128674,drug_target,drug target,-0.000629425048828125,đích của thuốc A
-B,drug:CID000004095,drug_target,drug target,-0.0006319284439086914,thuốc này nhắm vào protein B
-A,protein:11255,drug_target,drug target,-0.0006480216979980469,đích của thuốc A
-A,protein:2837,drug_target,drug target,-0.0006809234619140625,đích của thuốc A
-A,protein:887,drug_target,drug target,-0.0007281303405761719,đích của thuốc A
-A,protein:23596,drug_target,drug target,-0.0007848739624023438,đích của thuốc A; láng giềng PPI của protein B
-A,protein:4157,drug_target,drug target,-0.0007927417755126953,đích của thuốc A
-B,drug:CID000004917,drug_target,drug target,-0.0008186101913452148,thuốc này nhắm vào protein B
-A,protein:187,drug_target,drug target,-0.000903010368347168,đích của thuốc A
-B,drug:CID000004205,drug_target,drug target,-0.0009120702743530273,thuốc này nhắm vào protein B
-A,protein:9287,drug_target,drug target,-0.0009415149688720703,đích của thuốc A
-A,protein:2830,drug_target,drug target,-0.0009493827819824219,đích của thuốc A
-A,protein:5956,drug_target,drug target,-0.0009732246398925781,đích của thuốc A; láng giềng PPI của protein B
-A,protein:2925,drug_target,drug target,-0.0009913444519042969,đích của thuốc A
-B,drug:CID000005152,drug_target,drug target,-0.0010826587677001953,thuốc này nhắm vào protein B
-A,protein:150,drug_target,drug target,-0.0010856389999389648,đích của thuốc A
-B,drug:CID000003749,drug_target,drug target,-0.0011425018310546875,thuốc này nhắm vào protein B
-A,protein:3362,drug_target,drug target,-0.001476287841796875,đích của thuốc A
-A,protein:5739,drug_target,drug target,-0.0015146732330322266,đích của thuốc A
-A,protein:3363,drug_target,drug target,-0.001558542251586914,đích của thuốc A
-A,protein:338557,drug_target,drug target,-0.0015588998794555664,đích của thuốc A
-A,protein:6753,drug_target,drug target,-0.0015947818756103516,đích của thuốc A
-A,protein:1238,drug_target,drug target,-0.0016069412231445312,đích của thuốc A
-A,protein:140,drug_target,drug target,-0.0018013715744018555,đích của thuốc A
-A,protein:81491,drug_target,drug target,-0.0018184185028076172,đích của thuốc A
-A,protein:2835,drug_target,drug target,-0.0019038915634155273,đích của thuốc A
-A,protein:6010,drug_target,drug target,-0.0019059181213378906,đích của thuốc A; láng giềng PPI của protein B
-B,protein:2779,ppi,protein-protein interaction,-0.001967191696166992,láng giềng PPI của protein B
-B,drug:CID000005095,drug_target,drug target,-0.0020918846130371094,thuốc này nhắm vào protein B
-A,protein:83873,drug_target,drug target,-0.0021047592163085938,đích của thuốc A
-A,protein:134391,drug_target,drug target,-0.0021822452545166016,đích của thuốc A
-B,drug:CID000005401,drug_target,drug target,-0.002184271812438965,thuốc này nhắm vào protein B
-A,protein:2863,drug_target,drug target,-0.0021899938583374023,đích của thuốc A
-B,drug:CID000002083,drug_target,drug target,-0.0022284984588623047,thuốc này nhắm vào protein B
-B,drug:CID000002541,drug_target,drug target,-0.0022437572479248047,thuốc này nhắm vào protein B
-A,protein:3274,drug_target,drug target,-0.00225985050201416,đích của thuốc A
-A,protein:54329,drug_target,drug target,-0.0024144649505615234,đích của thuốc A
-B,drug:CID000002249,drug_target,drug target,-0.0024526119232177734,thuốc này nhắm vào protein B
-B,drug:CID000005656,drug_target,drug target,-0.0024993419647216797,thuốc này nhắm vào protein B
-B,drug:CID000004543,drug_target,drug target,-0.002543210983276367,thuốc này nhắm vào protein B
-B,drug:CID000002435,drug_target,drug target,-0.0026400089263916016,thuốc này nhắm vào protein B
-B,drug:CID000003715,drug_target,drug target,-0.002670764923095703,thuốc này nhắm vào protein B
-A,protein:2652,drug_target,drug target,-0.00282132625579834,đích của thuốc A
-B,drug:CID000003372,drug_target,drug target,-0.0029675960540771484,thuốc này nhắm vào protein B
-B,drug:CID000065999,drug_target,drug target,-0.0030105113983154297,thuốc này nhắm vào protein B
-A,protein:2861,drug_target,drug target,-0.0030298233032226562,đích của thuốc A
-B,drug:CID000003345,drug_target,drug target,-0.0031528472900390625,thuốc này nhắm vào protein B
-A,protein:2844,drug_target,drug target,-0.003220200538635254,đích của thuốc A
-A,protein:54112,drug_target,drug target,-0.003321409225463867,đích của thuốc A
-A,protein:2842,drug_target,drug target,-0.0034064054489135742,đích của thuốc A
-A,protein:124274,drug_target,drug target,-0.003504633903503418,đích của thuốc A
-A,protein:64582,drug_target,drug target,-0.0036052465438842773,đích của thuốc A
-B,drug:CID000000838,drug_target,drug target,-0.003673076629638672,thuốc này nhắm vào protein B
-B,protein:51764,ppi,protein-protein interaction,-0.0037212371826171875,láng giềng PPI của protein B
-B,drug:CID000005533,drug_target,drug target,-0.0039865970611572266,thuốc này nhắm vào protein B
-B,drug:CID000005078,drug_target,drug target,-0.004027605056762695,thuốc này nhắm vào protein B
-A,protein:350383,drug_target,drug target,-0.004107356071472168,đích của thuốc A
-B,drug:CID000125017,drug_target,drug target,-0.00424957275390625,thuốc này nhắm vào protein B
-A,protein:2849,drug_target,drug target,-0.004250764846801758,đích của thuốc A
-B,drug:CID000003869,drug_target,drug target,-0.004331350326538086,thuốc này nhắm vào protein B
-A,protein:9293,drug_target,drug target,-0.004396677017211914,đích của thuốc A
-B,drug:CID000002764,drug_target,drug target,-0.004405975341796875,thuốc này nhắm vào protein B
-B,drug:CID000104865,drug_target,drug target,-0.004507780075073242,thuốc này nhắm vào protein B
-B,drug:CID000001978,drug_target,drug target,-0.004683136940002441,thuốc này nhắm vào protein B
-B,drug:CID000003386,drug_target,drug target,-0.004834175109863281,thuốc này nhắm vào protein B
-A,protein:2827,drug_target,drug target,-0.005571603775024414,đích của thuốc A
-B,drug:CID000004171,drug_target,drug target,-0.005715131759643555,thuốc này nhắm vào protein B
-B,drug:CID000002476,drug_target,drug target,-0.00684511661529541,thuốc này nhắm vào protein B
-B,drug:CID000003954,drug_target,drug target,-0.007427215576171875,thuốc này nhắm vào protein B
-B,drug:CID000003696,drug_target,drug target,-0.007454872131347656,thuốc này nhắm vào protein B
-B,drug:CID000002803,drug_target,drug target,-0.007498383522033691,thuốc này nhắm vào protein B
-B,protein:2788,ppi,protein-protein interaction,-0.008323192596435547,láng giềng PPI của protein B
-B,drug:CID000003157,drug_target,drug target,-0.008365869522094727,thuốc này nhắm vào protein B
-B,drug:CID000003559,drug_target,drug target,-0.008447647094726562,thuốc này nhắm vào protein B
-A,drug:CID000060147,se:C0000737,abdominal pain,-0.009357690811157227,
-A,drug:CID000003016,se:C0018681,Head ache,-0.009779930114746094,
-B,drug:CID000036811,drug_target,drug target,-0.009924650192260742,thuốc này nhắm vào protein B
-A,drug:CID000004946,se:C0013144,drowsiness,-0.012640714645385742,
-A,drug:CID000010631,se:C0000737,abdominal pain,-0.015881776809692383,
-A,drug:CID000010631,se:C0027497,nausea,-0.018943071365356445,
-A,drug:CID004183806,se:C0020538,High blood pressure,-0.02892899513244629,
-A,drug:CID000005234,se:C0040034,thrombocytopenia,-0.0331265926361084,
-A,drug:CID000004946,se:C0027497,nausea,-0.03641188144683838,
-A,drug:CID000010631,se:C0013144,drowsiness,-0.0374523401260376,
-B,protein:23596,ppi,protein-protein interaction,-0.03932070732116699,đích của thuốc A; láng giềng PPI của protein B
-A,drug:CID000002617,se:C0015967,body temperature increased,-0.04008138179779053,
-A,drug:CID000002474,se:C0032227,Pleural Effusion,-0.040495991706848145,
-B,protein:611,ppi,protein-protein interaction,-0.04568767547607422,đích của thuốc A; láng giềng PPI của protein B
-A,drug:CID000002474,se:C0015967,body temperature increased,-0.047599077224731445,
-B,protein:11245,ppi,protein-protein interaction,-0.04897785186767578,đích của thuốc A; láng giềng PPI của protein B
-B,protein:6010,ppi,protein-protein interaction,-0.04927182197570801,đích của thuốc A; láng giềng PPI của protein B
-A,drug:CID000004946,se:C0018681,Head ache,-0.05105328559875488,
-B,protein:10692,ppi,protein-protein interaction,-0.052443623542785645,đích của thuốc A; láng giềng PPI của protein B
-B,protein:2780,ppi,protein-protein interaction,-0.057050228118896484,láng giềng PPI của protein B
-B,protein:5995,ppi,protein-protein interaction,-0.06073009967803955,đích của thuốc A; láng giềng PPI của protein B
-B,protein:158135,ppi,protein-protein interaction,-0.06759047508239746,láng giềng PPI của protein B
-B,protein:5956,ppi,protein-protein interaction,-0.07598280906677246,đích của thuốc A; láng giềng PPI của protein B
-A,drug:CID000003016,se:C0039231,heart rate increased,-0.07939624786376953,
+B,protein:5547,ppi,protein-protein interaction,0.43117672204971313,láng giềng PPI của protein B
+A,drug:CID000005771,se:C0027051,heart attack,0.25908708572387695,
+A,drug:CID000002474,se:C0008031,chest pain,0.12906861305236816,
+A,drug:CID000060147,se:C0011991,diarrhea,0.11503982543945312,
+A,drug:CID000002474,se:C0040034,thrombocytopenia,0.08220839500427246,
+A,drug:CID000003016,se:C0027497,nausea,0.07114648818969727,
+A,drug:CID000005234,se:C0015967,body temperature increased,0.06346571445465088,
+A,drug:CID000003016,se:C0039231,heart rate increased,0.0589909553527832,
+A,drug:CID000010631,se:C0000737,abdominal pain,0.05186903476715088,
+A,drug:CID000002474,se:C0032227,Pleural Effusion,0.05023050308227539,
+A,drug:CID000003661,se:C0027497,nausea,0.027826547622680664,
+B,drug:CID000002170,drug_target,drug target,0.02430140972137451,thuốc này nhắm vào protein B
+B,drug:CID000004011,drug_target,drug target,0.019966721534729004,thuốc này nhắm vào protein B
+A,drug:CID000003016,se:C0018681,Head ache,0.019756317138671875,
+B,drug:CID000002215,drug_target,drug target,0.018448948860168457,thuốc này nhắm vào protein B
+B,drug:CID000002995,drug_target,drug target,0.015266656875610352,thuốc này nhắm vào protein B
+B,drug:CID000115237,drug_target,drug target,0.01435542106628418,thuốc này nhắm vào protein B
+A,drug:CID004183806,se:C0015967,body temperature increased,0.013895273208618164,
+B,drug:CID000051263,drug_target,drug target,0.013850927352905273,thuốc này nhắm vào protein B
+B,drug:CID000003066,drug_target,drug target,0.011816978454589844,thuốc này nhắm vào protein B
+B,drug:CID000027991,drug_target,drug target,0.010676860809326172,thuốc này nhắm vào protein B
+A,drug:CID000010631,se:C0013144,drowsiness,0.01062929630279541,
+A,drug:CID000004946,se:C0013144,drowsiness,0.008411765098571777,thuốc này nhắm vào protein B
+B,drug:CID000004736,drug_target,drug target,0.007900357246398926,thuốc này nhắm vào protein B
+B,drug:CID000060795,drug_target,drug target,0.007405638694763184,thuốc này nhắm vào protein B
+A,drug:CID000060147,se:C0000737,abdominal pain,0.007226705551147461,
+B,drug:CID000005487,drug_target,drug target,0.0067729949951171875,thuốc này nhắm vào protein B
+B,drug:CID000002369,drug_target,drug target,0.006432771682739258,thuốc này nhắm vào protein B
+B,drug:CID000003168,drug_target,drug target,0.006048440933227539,thuốc này nhắm vào protein B
+A,drug:CID000002617,se:C0015967,body temperature increased,0.0058242082595825195,
+B,drug:CID000002818,drug_target,drug target,0.0053730010986328125,thuốc này nhắm vào protein B
+B,drug:CID000003964,drug_target,drug target,0.0052106380462646484,thuốc này nhắm vào protein B
+B,drug:CID000002726,drug_target,drug target,0.0036187171936035156,thuốc này nhắm vào protein B
+A,protein:23566,drug_target,drug target,0.003545999526977539,đích của thuốc A
+B,drug:CID000004893,drug_target,drug target,0.0035414695739746094,thuốc này nhắm vào protein B
+B,drug:CID000005358,drug_target,drug target,0.002963542938232422,thuốc này nhắm vào protein B
+A,protein:4886,drug_target,drug target,0.002949953079223633,đích của thuốc A
+A,protein:3062,drug_target,drug target,0.0029175281524658203,đích của thuốc A
+A,protein:10316,drug_target,drug target,0.0026253461837768555,đích của thuốc A
+B,drug:CID000004449,drug_target,drug target,0.0026237964630126953,thuốc này nhắm vào protein B
+A,protein:8811,drug_target,drug target,0.0023518800735473633,đích của thuốc A
+A,protein:2693,drug_target,drug target,0.002240300178527832,đích của thuốc A
+A,protein:3351,drug_target,drug target,0.00211489200592041,đích của thuốc A
+A,protein:118442,drug_target,drug target,0.0020751953125,đích của thuốc A
+A,protein:186,drug_target,drug target,0.0019981861114501953,đích của thuốc A
+A,protein:151,drug_target,drug target,0.0019129514694213867,đích của thuốc A
+A,protein:59340,drug_target,drug target,0.0018360614776611328,đích của thuốc A
+A,protein:6752,drug_target,drug target,0.0017529726028442383,đích của thuốc A
+A,protein:5733,drug_target,drug target,0.0017430782318115234,đích của thuốc A
+A,protein:11250,drug_target,drug target,0.0017063617706298828,đích của thuốc A
+A,protein:729230,drug_target,drug target,0.0016908645629882812,đích của thuốc A
+A,protein:148,drug_target,drug target,0.0016741752624511719,đích của thuốc A
+A,protein:5021,drug_target,drug target,0.0016099214553833008,đích của thuốc A
+A,protein:5729,drug_target,drug target,0.0015581846237182617,đích của thuốc A
+A,drug:CID004183806,se:C0030193,Pain,0.001492142677307129,
+A,protein:1230,drug_target,drug target,0.0014905929565429688,đích của thuốc A
+A,protein:146,drug_target,drug target,0.001461029052734375,đích của thuốc A
+A,protein:8484,drug_target,drug target,0.0014557838439941406,đích của thuốc A
+A,protein:5732,drug_target,drug target,0.0014060735702514648,đích của thuốc A
+A,protein:2587,drug_target,drug target,0.0013916492462158203,đích của thuốc A
+A,protein:136,drug_target,drug target,0.0013823509216308594,đích của thuốc A
+A,protein:10886,drug_target,drug target,0.0013005733489990234,đích của thuốc A
+A,protein:5995,drug_target,drug target,0.001269698143005371,đích của thuốc A
+A,protein:6751,drug_target,drug target,0.0012515783309936523,đích của thuốc A
+A,protein:56923,drug_target,drug target,0.0012135505676269531,đích của thuốc A
+A,protein:11245,drug_target,drug target,0.0010856389999389648,đích của thuốc A
+A,protein:3352,drug_target,drug target,0.0010371208190917969,đích của thuốc A
+A,protein:1233,drug_target,drug target,0.0010014772415161133,đích của thuốc A
+A,protein:3354,drug_target,drug target,0.0009641647338867188,đích của thuốc A
+A,protein:134864,drug_target,drug target,0.0009591579437255859,đích của thuốc A
+A,protein:1813,drug_target,drug target,0.0009402036666870117,đích của thuốc A
+A,protein:4988,drug_target,drug target,0.000926971435546875,đích của thuốc A
+A,protein:5956,drug_target,drug target,0.0009211301803588867,đích của thuốc A
+A,protein:319100,drug_target,drug target,0.0009207725524902344,đích của thuốc A
+A,protein:4159,drug_target,drug target,0.0007910728454589844,đích của thuốc A
+A,protein:1232,drug_target,drug target,0.0007762908935546875,đích của thuốc A
+A,protein:11255,drug_target,drug target,0.0007271766662597656,đích của thuốc A
+A,protein:4157,drug_target,drug target,0.0007222890853881836,đích của thuốc A
+A,protein:1234,drug_target,drug target,0.0006840229034423828,đích của thuốc A
+A,protein:680,drug_target,drug target,0.0006406307220458984,đích của thuốc A
+A,protein:23596,drug_target,drug target,0.0006330013275146484,đích của thuốc A
+A,protein:2832,drug_target,drug target,0.000629425048828125,đích của thuốc A
+B,drug:CID000125017,drug_target,drug target,0.0005303621292114258,thuốc này nhắm vào protein B
+A,protein:611,drug_target,drug target,0.0005085468292236328,đích của thuốc A
+A,protein:3061,drug_target,drug target,0.0005080699920654297,đích của thuốc A
+A,protein:152,drug_target,drug target,0.00041747093200683594,đích của thuốc A
+A,protein:6915,drug_target,drug target,0.0004025697708129883,đích của thuốc A
+B,drug:CID000005073,drug_target,drug target,0.00038945674896240234,thuốc này nhắm vào protein B
+B,drug:CID000003410,drug_target,drug target,0.0003584623336791992,thuốc này nhắm vào protein B
+A,protein:623,drug_target,drug target,0.0003273487091064453,đích của thuốc A
+A,protein:5731,drug_target,drug target,0.0002892017364501953,đích của thuốc A
+A,protein:56413,drug_target,drug target,0.00022709369659423828,đích của thuốc A
+A,protein:10887,drug_target,drug target,0.00021719932556152344,đích của thuốc A
+A,protein:9170,drug_target,drug target,0.0002129077911376953,đích của thuốc A
+A,protein:552,drug_target,drug target,0.00015735626220703125,đích của thuốc A
+A,protein:23620,drug_target,drug target,0.0001392364501953125,đích của thuốc A
+A,protein:185,drug_target,drug target,0.0001323223114013672,đích của thuốc A
+A,protein:10692,drug_target,drug target,0.00012671947479248047,đích của thuốc A
+A,protein:9038,drug_target,drug target,0.000125885009765625,đích của thuốc A
+A,protein:554,drug_target,drug target,9.882450103759766e-05,đích của thuốc A
+A,protein:4986,drug_target,drug target,9.322166442871094e-05,đích của thuốc A
+A,protein:134,drug_target,drug target,8.404254913330078e-05,đích của thuốc A
+A,protein:3362,drug_target,drug target,7.450580596923828e-05,đích của thuốc A
+A,protein:10888,drug_target,drug target,7.426738739013672e-05,đích của thuốc A
+A,protein:2830,drug_target,drug target,6.42538070678711e-05,đích của thuốc A
+A,protein:1902,drug_target,drug target,5.9723854064941406e-05,đích của thuốc A
+A,protein:1238,drug_target,drug target,5.269050598144531e-05,đích của thuốc A
+A,protein:4889,drug_target,drug target,2.6941299438476562e-05,đích của thuốc A
+B,drug:CID000001978,drug_target,drug target,2.086162567138672e-05,thuốc này nhắm vào protein B
+B,drug:CID000002160,drug_target,drug target,-4.8041343688964844e-05,thuốc này nhắm vào protein B
+A,protein:83551,drug_target,drug target,-0.00014662742614746094,đích của thuốc A
+A,protein:4161,drug_target,drug target,-0.000156402587890625,đích của thuốc A
+A,protein:187,drug_target,drug target,-0.00018393993377685547,đích của thuốc A
+A,protein:886,drug_target,drug target,-0.0002162456512451172,đích của thuốc A
+A,protein:4887,drug_target,drug target,-0.0002282857894897461,đích của thuốc A
+A,protein:150,drug_target,drug target,-0.0002638101577758789,đích của thuốc A
+A,protein:7201,drug_target,drug target,-0.0003256797790527344,đích của thuốc A
+A,protein:64106,drug_target,drug target,-0.00035834312438964844,đích của thuốc A
+A,protein:10803,drug_target,drug target,-0.00044286251068115234,đích của thuốc A
+A,protein:57007,drug_target,drug target,-0.0004975795745849609,đích của thuốc A
+A,protein:3356,drug_target,drug target,-0.0005456209182739258,đích của thuốc A
+A,protein:3361,drug_target,drug target,-0.0005621910095214844,đích của thuốc A
+A,protein:285601,drug_target,drug target,-0.0005676746368408203,đích của thuốc A
+A,protein:339403,drug_target,drug target,-0.0006002187728881836,đích của thuốc A
+A,protein:5737,drug_target,drug target,-0.0006020069122314453,đích của thuốc A
+A,protein:128674,drug_target,drug target,-0.0006517171859741211,đích của thuốc A
+A,protein:81491,drug_target,drug target,-0.0006518363952636719,đích của thuốc A
+A,protein:84109,drug_target,drug target,-0.0006538629531860352,đích của thuốc A
+B,drug:CID000004828,drug_target,drug target,-0.0006625652313232422,thuốc này nhắm vào protein B
+A,protein:84634,drug_target,drug target,-0.0007544755935668945,đích của thuốc A
+A,protein:2862,drug_target,drug target,-0.0008442401885986328,đích của thuốc A
+A,protein:7852,drug_target,drug target,-0.0008859634399414062,đích của thuốc A
+A,protein:1816,drug_target,drug target,-0.0009050369262695312,đích của thuốc A
+A,protein:155,drug_target,drug target,-0.0009446144104003906,đích của thuốc A
+A,protein:1241,drug_target,drug target,-0.0009515285491943359,đích của thuốc A
+A,protein:140,drug_target,drug target,-0.0009548664093017578,đích của thuốc A
+B,drug:CID000002541,drug_target,drug target,-0.0009821653366088867,thuốc này nhắm vào protein B
+A,drug:CID000010631,se:C0018681,Head ache,-0.0010138750076293945,
+A,protein:338557,drug_target,drug target,-0.0010160207748413086,đích của thuốc A
+B,drug:CID000003869,drug_target,drug target,-0.001076340675354004,thuốc này nhắm vào protein B
+A,protein:887,drug_target,drug target,-0.0010776519775390625,đích của thuốc A
+B,drug:CID000005152,drug_target,drug target,-0.0011388063430786133,thuốc này nhắm vào protein B
+A,protein:2863,drug_target,drug target,-0.0011487007141113281,đích của thuốc A
+B,drug:CID000003749,drug_target,drug target,-0.0011763572692871094,thuốc này nhắm vào protein B
+A,protein:2861,drug_target,drug target,-0.0012668371200561523,đích của thuốc A
+A,protein:54329,drug_target,drug target,-0.0012927055358886719,đích của thuốc A
+A,protein:2798,drug_target,drug target,-0.00130462646484375,đích của thuốc A
+A,protein:83873,drug_target,drug target,-0.0013811588287353516,đích của thuốc A
+A,protein:139760,drug_target,drug target,-0.0013990402221679688,đích của thuốc A
+A,protein:2835,drug_target,drug target,-0.0014778375625610352,đích của thuốc A
+A,protein:2837,drug_target,drug target,-0.0014929771423339844,đích của thuốc A
+B,drug:CID000004917,drug_target,drug target,-0.0015044212341308594,thuốc này nhắm vào protein B
+B,drug:CID000039860,drug_target,drug target,-0.0015060901641845703,thuốc này nhắm vào protein B
+A,protein:6010,drug_target,drug target,-0.0015288591384887695,đích của thuốc A
+A,protein:2652,drug_target,drug target,-0.001550436019897461,đích của thuốc A
+A,protein:124274,drug_target,drug target,-0.0016155242919921875,đích của thuốc A
+A,protein:2925,drug_target,drug target,-0.0016378164291381836,đích của thuốc A
+A,protein:9287,drug_target,drug target,-0.0016793012619018555,đích của thuốc A
+A,protein:134391,drug_target,drug target,-0.001807093620300293,đích của thuốc A
+A,protein:2850,drug_target,drug target,-0.0018116235733032227,đích của thuốc A
+A,protein:3355,drug_target,drug target,-0.0020360946655273438,đích của thuốc A
+A,protein:3363,drug_target,drug target,-0.0020949840545654297,đích của thuốc A
+A,protein:54112,drug_target,drug target,-0.0021365880966186523,đích của thuốc A
+A,protein:64582,drug_target,drug target,-0.002148747444152832,đích của thuốc A
+A,protein:9293,drug_target,drug target,-0.0021767616271972656,đích của thuốc A
+A,protein:5739,drug_target,drug target,-0.0022352933883666992,đích của thuốc A
+B,drug:CID000003158,drug_target,drug target,-0.0022509098052978516,thuốc này nhắm vào protein B
+A,protein:6753,drug_target,drug target,-0.0023415088653564453,đích của thuốc A
+A,protein:2844,drug_target,drug target,-0.0024567842483520508,đích của thuốc A
+A,protein:2849,drug_target,drug target,-0.0026434659957885742,đích của thuốc A
+A,protein:2842,drug_target,drug target,-0.002760171890258789,đích của thuốc A
+A,protein:2827,drug_target,drug target,-0.002888202667236328,đích của thuốc A
+A,protein:3274,drug_target,drug target,-0.0029221773147583008,đích của thuốc A
+B,drug:CID000005002,drug_target,drug target,-0.0031266212463378906,thuốc này nhắm vào protein B
+B,drug:CID000005090,drug_target,drug target,-0.0031991004943847656,thuốc này nhắm vào protein B
+B,drug:CID000002764,drug_target,drug target,-0.003213644027709961,thuốc này nhắm vào protein B
+A,protein:350383,drug_target,drug target,-0.0034852027893066406,đích của thuốc A
+B,drug:CID000002092,drug_target,drug target,-0.0036363601684570312,thuốc này nhắm vào protein B
+B,drug:CID000004585,drug_target,drug target,-0.0037668943405151367,thuốc này nhắm vào protein B
+B,drug:CID000002477,drug_target,drug target,-0.0039038658142089844,thuốc này nhắm vào protein B
+B,drug:CID000005401,drug_target,drug target,-0.003946423530578613,thuốc này nhắm vào protein B
+B,drug:CID000003696,drug_target,drug target,-0.0044476985931396484,thuốc này nhắm vào protein B
+B,drug:CID000004168,drug_target,drug target,-0.004506945610046387,thuốc này nhắm vào protein B
+B,drug:CID000003386,drug_target,drug target,-0.004933834075927734,thuốc này nhắm vào protein B
+B,drug:CID000002771,drug_target,drug target,-0.004953622817993164,thuốc này nhắm vào protein B
+B,drug:CID000003345,drug_target,drug target,-0.005317807197570801,thuốc này nhắm vào protein B
+B,drug:CID000002803,drug_target,drug target,-0.005754828453063965,thuốc này nhắm vào protein B
+B,drug:CID000004946,drug_target,drug target,-0.006031513214111328,thuốc này nhắm vào protein B
+B,drug:CID000005095,drug_target,drug target,-0.006091952323913574,thuốc này nhắm vào protein B
+B,drug:CID000004205,drug_target,drug target,-0.006514906883239746,thuốc này nhắm vào protein B
+B,drug:CID000004171,drug_target,drug target,-0.0070084333419799805,thuốc này nhắm vào protein B
+B,drug:CID000005078,drug_target,drug target,-0.007012367248535156,thuốc này nhắm vào protein B
+B,drug:CID000002249,drug_target,drug target,-0.0070307254791259766,thuốc này nhắm vào protein B
+B,drug:CID000065999,drug_target,drug target,-0.007429003715515137,thuốc này nhắm vào protein B
+B,drug:CID000003715,drug_target,drug target,-0.0075151920318603516,thuốc này nhắm vào protein B
+B,drug:CID000002083,drug_target,drug target,-0.008541584014892578,thuốc này nhắm vào protein B
+A,drug:CID000004946,se:C0027497,nausea,-0.008787155151367188,thuốc này nhắm vào protein B
+B,drug:CID000003961,drug_target,drug target,-0.009573101997375488,thuốc này nhắm vào protein B
+B,drug:CID000002476,drug_target,drug target,-0.01051175594329834,thuốc này nhắm vào protein B
+A,drug:CID000003016,se:C0013144,drowsiness,-0.010555028915405273,
+B,drug:CID000003157,drug_target,drug target,-0.011700153350830078,thuốc này nhắm vào protein B
+B,drug:CID000036811,drug_target,drug target,-0.013881921768188477,thuốc này nhắm vào protein B
+B,drug:CID000003954,drug_target,drug target,-0.01399374008178711,thuốc này nhắm vào protein B
+A,drug:CID004183806,se:C0013404,Difficulty breathing,-0.01668238639831543,
+A,drug:CID000004946,se:C0018681,Head ache,-0.018889307975769043,thuốc này nhắm vào protein B
+A,drug:CID000003016,se:C0000737,abdominal pain,-0.021343588829040527,
+A,drug:CID000004946,se:C0000737,abdominal pain,-0.034623146057128906,thuốc này nhắm vào protein B
+A,drug:CID000002617,se:C0040034,thrombocytopenia,-0.03956007957458496,
+A,drug:CID000005234,se:C0040034,thrombocytopenia,-0.04012882709503174,
+A,drug:CID000003661,se:C0042963,emesis,-0.05637979507446289,
+A,drug:CID000005234,se:C0032227,Pleural Effusion,-0.05826592445373535,
+A,drug:CID000002474,se:C0039231,heart rate increased,-0.06284284591674805,
+A,drug:CID000002474,se:C0015967,body temperature increased,-0.07691311836242676,
+A,drug:CID000010631,se:C0027497,nausea,-0.08574473857879639,
+A,drug:CID004183806,se:C0020538,High blood pressure,-0.10275506973266602,
+A,drug:CID000005771,se:C0008031,chest pain,-0.11321258544921875,
+A,drug:CID000005234,se:C0013604,edema,-0.11732423305511475,
+B,protein:23189,ppi,protein-protein interaction,-0.6705074310302734,láng giềng PPI của protein B

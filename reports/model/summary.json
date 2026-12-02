@@ -130,13 +130,13 @@
   "explain": {
     "model": "gae",
     "drug": "drug:CID000004140",
-    "protein": "protein:221391",
-    "logit": 1.3775,
-    "probability": 0.7986,
+    "protein": "protein:9283",
+    "logit": 1.1787,
+    "probability": 0.7647,
     "train_targets_of_drug": 123,
-    "ppi_neighbors_of_protein": 23,
-    "drug_targets_that_are_ppi_neighbors": 7,
-    "candidate_edges": 237
+    "ppi_neighbors_of_protein": 2,
+    "drug_targets_that_are_ppi_neighbors": 0,
+    "candidate_edges": 218
   },
   "noise": [
     {

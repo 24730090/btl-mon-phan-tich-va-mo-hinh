@@ -225,7 +225,7 @@ def refresh_explanation(args, device):
     summary = json.loads(path.read_text(encoding="utf-8"))
     results = {}
     for name in ("gae", "vgae"):
-        model = Autoencoder(graph.n_nodes, graph.n_rel, MODELS[name]["encoder"], MODELS[name]["variational"]).to(device)
+        model = Autoencoder(graph.n_nodes, graph.n_rel, MODELS[name]["encoder"], MODELS[name]["variational"], skip=True).to(device)   # skip=True như train_model
         model.load_state_dict(torch.load(CHECKPOINT_DIR / f"{name}.pt", map_location=device))
         results[name] = {"model": model, "info": {"best_val_auroc": summary["models"][name]["best_val_auroc"]}}
     facts, table = build_explanation(graph, results, device)
