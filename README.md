@@ -163,7 +163,7 @@ Cặp thuốc `CID000004140` – protein gene `9283` (quan hệ `drug_target`, c
 | thuốc A | `CID000005234` | body temperature increased | 0.063 | |
 | thuốc A | `CID000003016` | heart rate increased | 0.059 | |
 
-Cả 8 cạnh đều làm điểm tụt, tức đều kéo điểm lên. Cạnh mạnh nhất là **PPI của protein B** với gene `5547` (tụt 0.431, khoảng 37% logit); protein B chỉ có 2 láng giềng PPI nên mỗi láng giềng có trọng lượng lớn. Bảy cạnh tiếp theo đều là **thuốc láng giềng của A** (cùng gây một tác dụng phụ khi dùng chung với A), mạnh nhất là `CID000005771` qua «heart attack» (tụt 0.259). Nói cách khác, Z của B chủ yếu đến từ một láng giềng PPI, Z của A được tổng hợp từ các thuốc có hồ sơ tác dụng phụ giống A, và điểm DistMult cao khi hai vector này khớp. Dữ liệu không kèm tên thuốc và protein nên chưa gắn được với cơ chế sinh học cụ thể.
+Cả 8 cạnh đều làm điểm tụt, tức đều kéo điểm lên. Cạnh mạnh nhất là **PPI của protein B** với gene `5547` (tụt 0.431, khoảng 37% logit); protein B chỉ có 2 láng giềng PPI nên mỗi láng giềng có trọng lượng lớn. Bảy cạnh tiếp theo đều là **thuốc láng giềng của A** (cùng gây một tác dụng phụ khi dùng chung với A), mạnh nhất là `CID000005771` qua «heart attack» (tụt 0.259). Nói cách khác, trong thí nghiệm bỏ từng cạnh, điểm của cặp phụ thuộc nhiều nhất vào một láng giềng PPI của B, rồi tới các thuốc nối với A qua tác dụng phụ khi dùng chung; không phải láng giềng nào cũng kéo điểm lên: 109 trong 218 cạnh làm logit tăng khi bị bỏ, mạnh nhất là láng giềng PPI còn lại của B (gene `23189`, logit tăng 0.671). Dữ liệu không kèm tên thuốc và protein nên chưa gắn được với cơ chế sinh học cụ thể.
 
 ### Hạn chế
 
