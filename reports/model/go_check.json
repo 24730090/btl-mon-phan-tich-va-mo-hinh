@@ -1,0 +1,33 @@
+{
+  "go_file_date": "2026-05-21T08:10",
+  "proteins_in_graph": 19089,
+  "proteins_with_terms": 15417,
+  "terms_kept": 4591,
+  "k": 10,
+  "rows": {
+    "random": {
+      "share_any_term": 0.0263,
+      "mean_jaccard": 0.0026
+    },
+    "ppi_neighbors": {
+      "share_any_term": 0.275,
+      "mean_jaccard": 0.0419
+    },
+    "distmult": {
+      "share_any_term": 0.267,
+      "mean_jaccard": 0.0804
+    },
+    "gcn": {
+      "share_any_term": 0.2357,
+      "mean_jaccard": 0.0662
+    },
+    "gae": {
+      "share_any_term": 0.2223,
+      "mean_jaccard": 0.0628
+    },
+    "vgae": {
+      "share_any_term": 0.2073,
+      "mean_jaccard": 0.0576
+    }
+  }
+}
