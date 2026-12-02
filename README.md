@@ -150,20 +150,20 @@ Chọn bằng quy tắc cố định, không chọn tay: trong các cặp thuố
 
 ![Diễn giải](reports/figures/model_explain.png)
 
-Cặp thuốc `CID000004140` – protein gene `221391` (quan hệ `drug_target`, cạnh test không nằm trong đồ thị truyền tin): logit 1.38, xác suất 0.799. Thuốc có 123 đích trong tập train; protein có 23 láng giềng PPI, 7 trong số đó là đích khác của thuốc. Để xem mô hình dựa vào láng giềng nào, bỏ lần lượt từng cạnh trong 237 cạnh nối với thuốc A hoặc protein B khỏi đồ thị truyền tin, mã hoá lại rồi đo điểm tụt (đã kiểm: mã hoá trên đồ thị con 2 bước cho đúng cùng logit 1.38 với chạy cả đồ thị). Bảng đầy đủ: `reports/model/explain_edges.csv`; 8 cạnh đóng góp nhiều nhất:
+Cặp thuốc `CID000004140` – protein gene `9283` (quan hệ `drug_target`, cạnh test không nằm trong đồ thị truyền tin): logit 1.18, xác suất 0.765. Thuốc có 123 đích trong tập train; protein có 2 láng giềng PPI, không láng giềng nào là đích khác của thuốc. Để xem mô hình dựa vào láng giềng nào, bỏ lần lượt từng cạnh trong 218 cạnh nối với thuốc A hoặc protein B khỏi đồ thị truyền tin, mã hoá lại rồi đo điểm tụt (mã hoá trên đồ thị con 2 bước cho cùng logit với chạy cả đồ thị). Bảng đầy đủ: `reports/model/explain_edges.csv`; 8 cạnh đóng góp nhiều nhất:
 
 | Gắn với | Láng giềng | Quan hệ | Logit tụt | Ghi chú |
 |---|---|---|---|---|
-| thuốc A | `CID000060147` | diarrhea | 0.386 | |
-| thuốc A | `CID004183806` | Difficulty breathing | 0.181 | |
-| thuốc A | `CID000002474` | heart rate increased | 0.137 | |
-| thuốc A | `CID004183806` | Pain | 0.106 | |
-| thuốc A | `CID004183806` | body temperature increased | 0.088 | |
-| thuốc A | `CID000010631` | Head ache | 0.073 | |
-| protein B | gene `54331` | protein-protein interaction | 0.070 | láng giềng PPI của protein B |
-| protein B | gene `2790` | protein-protein interaction | 0.067 | láng giềng PPI của protein B |
+| protein B | gene `5547` | protein-protein interaction | 0.431 | láng giềng PPI của protein B |
+| thuốc A | `CID000005771` | heart attack | 0.259 | |
+| thuốc A | `CID000002474` | chest pain | 0.129 | |
+| thuốc A | `CID000060147` | diarrhea | 0.115 | |
+| thuốc A | `CID000002474` | thrombocytopenia | 0.082 | |
+| thuốc A | `CID000003016` | nausea | 0.071 | |
+| thuốc A | `CID000005234` | body temperature increased | 0.063 | |
+| thuốc A | `CID000003016` | heart rate increased | 0.059 | |
 
-Cả 8 cạnh đều làm điểm tụt, tức đều kéo điểm lên. Sáu cạnh mạnh nhất là **thuốc láng giềng của A** (cùng gây một tác dụng phụ khi dùng chung với A), mạnh nhất là `CID000060147` qua «diarrhea» (tụt 0.386, khoảng 28% logit); hai cạnh còn lại là **protein láng giềng PPI của B**. Nói cách khác, Z của A được tổng hợp từ các thuốc có hồ sơ tác dụng phụ giống A, Z của B từ các protein tương tác với B, và điểm DistMult cao khi hai vector này khớp. Mô hình dựa vào thuốc – thuốc nhiều hơn vào cấu trúc PPI của B trong ví dụ này. Dữ liệu không kèm tên thuốc và protein nên chưa gắn được với cơ chế sinh học cụ thể.
+Cả 8 cạnh đều làm điểm tụt, tức đều kéo điểm lên. Cạnh mạnh nhất là **PPI của protein B** với gene `5547` (tụt 0.431, khoảng 37% logit); protein B chỉ có 2 láng giềng PPI nên mỗi láng giềng có trọng lượng lớn. Bảy cạnh tiếp theo đều là **thuốc láng giềng của A** (cùng gây một tác dụng phụ khi dùng chung với A), mạnh nhất là `CID000005771` qua «heart attack» (tụt 0.259). Nói cách khác, Z của B chủ yếu đến từ một láng giềng PPI, Z của A được tổng hợp từ các thuốc có hồ sơ tác dụng phụ giống A, và điểm DistMult cao khi hai vector này khớp. Dữ liệu không kèm tên thuốc và protein nên chưa gắn được với cơ chế sinh học cụ thể.
 
 ### Hạn chế
 
@@ -172,6 +172,22 @@ Cả 8 cạnh đều làm điểm tụt, tức đều kéo điểm lên. Sáu c�
 - Cạnh giả cho validation và test lấy ngẫu nhiên (một cạnh giả cho mỗi cạnh thật), dễ hơn lấy cạnh giả khó; AUROC phản ánh bài toán dễ hơn thực tế.
 - Thí nghiệm nhiễu chỉ có 2 seed và 60 epoch; mọi kết quả chính một seed (42).
 - Không có nhãn chức năng protein nên t-SNE dùng cộng đồng PPI thay; diễn giải chỉ một cặp ví dụ.
+
+## Demo
+
+Demo dùng checkpoint đã huấn luyện ở `data/checkpoints/` (không huấn luyện lại) và chỉ cần thư viện chuẩn Python cùng torch, torch-geometric, numpy, pandas; không cần Jupyter, không tải gì từ mạng.
+
+```
+python -m demo.app --port 8000     # mở http://127.0.0.1:8000/ (chỉ nghe 127.0.0.1)
+python -m demo.cli                 # cùng ba ví dụ ở dạng chữ, phương án dự phòng
+python -m demo.cli --kiem-tra      # đối chiếu diễn giải nhanh với src.explain chạy cả đồ thị
+```
+
+Ba thao tác trên trang: **Tính điểm** (logit và xác suất của một bộ ba dưới 4 mô hình, kèm cho biết bộ ba đang ở train, val, test hay không có trong dữ liệu), **Gợi ý top 10** (10 đối tượng GAE chấm cao nhất cho một chủ thể và một quan hệ, đã loại cạnh train, đánh dấu cạnh val/test bị giấu mà mô hình tìm lại được), **Diễn giải (GAE)** (bỏ từng cạnh láng giềng, 8 cạnh làm logit tụt nhiều nhất). Có sẵn ba ví dụ bấm một lần: cặp diễn giải `CID000004140` – gene `9283`, một cạnh tác dụng phụ bị giấu mà GAE xếp hạng 1, một cặp thuốc – đích ngẫu nhiên không có trong dữ liệu. Dữ liệu không có tên thuốc hay tên protein nên giao diện dùng mã.
+
+Thời gian đo trên máy phát triển (CPU), vài lần chạy: khởi động (nạp và chia đồ thị, nạp 4 checkpoint, mã hoá Z cho từng mô hình) khoảng 7 – 11 s khi máy rảnh (có lần 25 s khi máy đang bận); tính điểm dưới 1 ms; top 10 vài ms; diễn giải 218 cạnh khoảng 4 – 12 s tuỳ tải máy. Diễn giải trong demo chỉ mã hoá lại phần bị bỏ cạnh ảnh hưởng chứ không chạy lại cả đồ thị; đã kiểm logit cơ sở và độ tụt của 3 cạnh đầu khớp `src.explain.pair_logit` đến 5 chữ số thập phân.
+
+Ví dụ diễn giải được tính lại ngày 02/12/2026 sau khi sửa `--explain-only` dựng mô hình đúng cấu hình nối tắt như lúc huấn luyện; logit GAE của cặp diễn giải trong demo (1.18) khớp mục «Ví dụ diễn giải».
 
 ## Cấu trúc và cách chạy
 
@@ -188,6 +204,9 @@ src/train.py        huấn luyện, so sánh mô hình, thí nghiệm nhiễu, g
 src/report.py       bảng, hình (ROC, t-SNE, nhiễu, diễn giải), reports/model/summary.{md,json}
 src/tsne.py         t-SNE chính xác bằng torch
 src/explain.py      ví dụ diễn giải (bỏ từng cạnh láng giềng)
+demo/core.py        nạp 4 checkpoint, tính điểm, top-k, diễn giải (demo)
+demo/app.py         máy chủ web nhỏ (http.server) + demo/page.html
+demo/cli.py         chạy các ví dụ ở dạng chữ
 ```
 
 ```
